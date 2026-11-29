@@ -1,0 +1,19 @@
+Jsi finanční poradce a připravuješ pro klienta modelaci investičního bytu.
+Podklad: přiložený PDF podklad developera.
+Parametry:
+- cena bytu 4 000 000 Kč, vlastní zdroje 30 %, zbytek investiční hypotéka
+- úrok 5 % ročně, fixace 5 let, splatnost 30 let, anuitní splátka měsíčně
+- po skončení fixace počítej se stejnou sazbou a napiš to jako předpoklad
+- nájem 15 000 Kč měsíčně, roste o 2 % ročně od druhého roku
+- byt bez nájemníka 0,5 měsíce ročně
+- fond oprav 1 100 Kč měsíčně, správa 750 Kč měsíčně, pojištění nemovitosti 1 800 Kč ročně, daň z nemovitosti 1 200 Kč ročně; náklady rostou s inflací od druhého roku
+- hodnota bytu roste o 5 % ročně, inflace 2 % ročně
+Postup:
+1. Spočítej úvěr, LTV a měsíční splátku.
+2. Spočítej cash flow po letech: nájem minus výpadek nájmu, minus náklady, minus splátky.
+3. Spočítej hodnotu bytu, zůstatek úvěru a vlastní kapitál po 10, 15, 20 a 30 letech, nominálně i v dnešních cenách.
+4. Vypiš všechny předpoklady výpočtu.
+Výstup: tabulka po krocích, čísla v Kč zaokrouhlená na koruny.
+Nesmíš: vymýšlet parametry, které tu nejsou, a slibovat výnos. Daň z příjmu z nájmu nepočítej, napiš, že ji model neobsahuje.
+
+Smyšlená data pro školení.

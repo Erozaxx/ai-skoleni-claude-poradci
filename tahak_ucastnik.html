@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahák: Umělá inteligence v praxi</title>
+<style>
+:root{
+  --tmava:#20313A; --modra:#00415C; --tyrkys:#00B0AB; --tyrkys-text:#00726E; --cervena:#E52A18;
+  --svetla:#EEF4F4; --linka:#D1DFDF; --bila:#fff;
+  --pismo:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bila);color:var(--tmava);font:17px/1.5 var(--pismo)}
+.obal{max-width:780px;margin:0 auto;padding:24px 16px 48px;border-left:6px solid var(--cervena)}
+header{margin-bottom:24px}
+.kicker{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tyrkys-text);margin-bottom:6px}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:650}
+h2{font-size:24px;line-height:1.2;margin:40px 0 10px;font-weight:650;color:var(--modra);padding-top:12px;border-top:3px solid var(--tyrkys)}
+h3{font-size:18px;line-height:1.3;margin:24px 0 6px;font-weight:650}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin-bottom:6px}
+a{color:var(--modra)}
+.meta{font-size:15px;color:var(--modra);background:var(--svetla);border-radius:6px;padding:8px 12px}
+.hlavni{font-size:19px;font-weight:600;border-left:4px solid var(--cervena);padding:6px 0 6px 14px;margin:12px 0 16px}
+nav ol{columns:2;column-gap:32px;padding-left:20px;font-size:16px}
+nav li{break-inside:avoid}
+.prompt{margin:10px 0 16px;border:1px solid var(--linka);border-left:4px solid var(--tyrkys);border-radius:6px;background:var(--svetla)}
+.prompt-hlava{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-bottom:1px solid var(--linka);font-size:15px;font-weight:600}
+.prompt-hlava .nazev{flex:1 1 auto;min-width:0}
+.stav{font-weight:400;font-size:14px;color:var(--tyrkys-text)}
+.kopirovat{display:none;font:600 15px var(--pismo);color:var(--bila);background:var(--modra);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:40px}
+.js .kopirovat{display:inline-block}
+pre{margin:0;padding:12px;font:15px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;-webkit-user-select:text;user-select:text}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--linka);overflow-wrap:anywhere}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tyrkys-text);border-bottom:2px solid var(--tyrkys)}
+td:first-child{width:36%;font-weight:600}
+ul.kontrola{list-style:none;padding-left:0}
+ul.kontrola li{position:relative;padding-left:30px}
+ul.kontrola li::before{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border:2px solid var(--modra);border-radius:3px}
+code{font-family:var(--mono);font-size:.9em;background:var(--svetla);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--linka);font-size:14px;color:var(--modra)}
+@media (max-width:600px){
+  body{font-size:16px}
+  .obal{border-left-width:4px;padding:18px 16px 40px}
+  h1{font-size:26px}
+  h2{font-size:21px}
+  nav ol{columns:1}
+}
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .obal{max-width:none;padding:0 0 0 10px;border-left-width:4px}
+  nav,.kopirovat,.stav{display:none !important}
+  section[data-blok]{break-before:page}
+  h2,h3{break-after:avoid}
+  pre{font-size:9pt}
+  .prompt-hlava{font-size:9.5pt}
+  table{font-size:9.5pt}
+  li,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="obal">
+
+<header>
+<span class="kicker">Tahák k workshopu</span>
+<h1>Umělá inteligence v praxi</h1>
+<p>Prompty ke všem pěti blokům workshopu, šablony tabulek a kontrolní body, co ověřit. Postupy použiješ i na běžnou práci s klienty.</p>
+<p>Tahák otevři v Safari. Náhled v aplikaci Soubory na to nestačí.</p>
+</header>
+
+<section id="jak">
+<h2>Jak tahák použít</h2>
+<p>Prompt zkopíruješ tlačítkem Kopírovat. Když tlačítko nezafunguje, označ text promptu prstem nebo myší a zkopíruj ho ručně.</p>
+<p>Čísla a údaje v promptech jsou ze smyšlených cvičných dat. U skutečného klienta je přepiš a text v hranatých závorkách nahraď svým. Údaje, podle kterých jde klienta poznat, do Claude nevkládej.</p>
+<p>Na každý úkol otevři nový chat ve správném projektu. V dlouhém chatu se výsledky zhoršují a limit Claude dochází rychleji.</p>
+<nav aria-label="Obsah">
+<ol>
+<li><a href="#nedavat">Co do AI nedávat</a></li>
+<li><a href="#nastaveni">Nastavení účtu</a></li>
+<li><a href="#zadani">Dobré zadání</a></li>
+<li><a href="#b1">Odhad nemovitosti</a></li>
+<li><a href="#b2">Rozvaha investiční nemovitosti</a></li>
+<li><a href="#b3">Porovnání pojištění</a></li>
+<li><a href="#b4">Zápis z jednání</a></li>
+<li><a href="#b5">Brand skill</a></li>
+<li><a href="#skilly">Skilly a projekty</a></li>
+<li><a href="#chyby">Kde AI chybuje nejčastěji</a></li>
+<li><a href="#slovnicek">Slovníček</a></li>
+</ol>
+</nav>
+</section>
+
+<section id="nedavat">
+<h2>Co do AI nedávat</h2>
+<p class="hlavni">Co vložíš do Claude, je u poskytovatele. Žádný skill ani instrukce v Claude vložení nezastaví, anonymizace patří před vložení.</p>
+<p>Do Claude nepatří:</p>
+<ul>
+<li>jméno a příjmení klienta,</li>
+<li>rodné číslo,</li>
+<li>adresa,</li>
+<li>číslo smlouvy,</li>
+<li>zdravotní údaje,</li>
+<li>hesla a přístupové údaje k jakémukoli systému,</li>
+<li>cokoli dalšího, podle čeho jde klienta poznat.</li>
+</ul>
+<p>Schůzku s klientem nahrávej jen s jeho souhlasem. Když diktuješ, jména klientů ani rodná čísla nediktuj.</p>
+
+<h3>Jak anonymizovat dokument</h3>
+<ol>
+<li>Text dokumentu zkopíruj do Poznámek. Do Claude zatím nevkládej nic.</li>
+<li>Jméno a příjmení nahraď všude, kde je, za <code>[klient]</code>.</li>
+<li>Rodné číslo nahraď za <code>[rodné číslo]</code> a adresu za <code>[adresa]</code>.</li>
+<li>Číslo smlouvy nahraď všude, kde je, za <code>[číslo smlouvy]</code>.</li>
+<li>Smaž zdravotní údaje a další údaje, podle kterých jde klienta poznat, třeba telefon, e-mail nebo číslo účtu.</li>
+<li>Projdi text ještě jednou celý, až po podpis na konci.</li>
+<li>Teprve potom text vlož do Claude. Dokument s osobními údaji nepřikládej jako soubor.</li>
+</ol>
+
+<h3>Za výstup odpovídáš ty</h3>
+<p>Co Claude napíše, je podklad. Než ho dáš klientovi, ověříš čísla a podmínky a podepisuješ ho ty. Disclaimery v taháku jsou vzorové. Závazné znění a výklad pravidel dává compliance BC.</p>
+</section>
+
+<section id="nastaveni">
+<h2>Nastavení účtu</h2>
+<ol>
+<li>V Claude otevři Settings, Capabilities a zapni „Code execution and file creation“. V novějším rozložení se přepínač jmenuje „Create and edit files“. Bez něj Claude nevytvoří PDF, onepager ani skill.</li>
+<li>Vypni použití svých chatů ke zlepšení modelů. Otevři Settings, Privacy (<code>claude.ai/settings/data-privacy-controls</code>) a vypni přepínač o použití chatů ke zlepšení modelů. Platí to pro osobní účet. Na firemním nebo týmovém účtu platí jiné podmínky. Když přepínač nevidíš nebo nevíš, jaký účet máš, napiš Tomášovi, vedoucímu týmu.</li>
+<li>Aplikaci Claude drž aktualizovanou. Na iPadu potřebuje iPadOS 18 nebo novější.</li>
+</ol>
+</section>
+
+<section id="zadani">
+<h2>Dobré zadání</h2>
+<p>Holé „udělej rešerši“ dá obecný výsledek. Dobré zadání má pět částí:</p>
+<ol>
+<li>roli, tedy kdo jsi a pro koho výstup je,</li>
+<li>postup krok za krokem, očíslovaný,</li>
+<li>vstupy, tedy co přikládáš a z čeho má Claude čerpat,</li>
+<li>formát výstupu, třeba tabulka, PDF na A4 na výšku nebo responzivní HTML onepager,</li>
+<li>co Claude nesmí, třeba vymýšlet čísla nebo slibovat výnos.</li>
+</ol>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Kostra zadání</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-kostra">Kopírovat</button></div>
+<pre id="p-kostra">Jsi [kdo jsi a pro koho výstup je].
+Podklady: [co přikládám].
+Postup:
+1. [první krok]
+2. [druhý krok]
+3. [třetí krok]
+Výstup: [tabulka, PDF na A4 na výšku, nebo responzivní HTML onepager].
+Nesmíš: [co Claude dělat nesmí, třeba vymýšlet čísla, která v podkladech nejsou].</pre>
+</div>
+</section>
+
+<section data-blok="b1" id="b1">
+<h2>Blok 1: Odhad nemovitosti</h2>
+<p class="meta">Projekt v Claude: Odhady. Výsledek je tabulka srovnatelných nabídek s cenou za m² a doporučené rozpětí prodejní ceny se zdůvodněním pro klienta.</p>
+<h3>Postup</h3>
+<ol>
+<li>Jednou nahraj skill <code>reserse-prodejni-ceny</code>: Customize › Skills › „+“ › „Upload a skill“ a vyber <code>b1_reserse-prodejni-ceny.zip</code>. ZIP nerozbaluj.</li>
+<li>V projektu Odhady otevři nový chat.</li>
+<li>Přilož export z oceňovacího nástroje, výstup z cenové mapy a inzeráty jako tabulku nebo snímky obrazovky. Na Macu soubory přetáhni do okna, na iPadu použij „+“ v poli zprávy.</li>
+<li>Ve cvičení export přilož, je smyšlený. U skutečného klienta export s jménem nebo přesnou adresou nepřikládej. Údaje o bytu a ceny z něj přepiš do zprávy, z adresy stačí čtvrť.</li>
+<li>Vlož prompt a odešli. Ve cvičení v promptu nic neměň. U skutečného klienta přepiš řádky, které začínají „Klient prodává“, „Byt je“ a „Všechny plochy“.</li>
+<li>Zkontroluj čísla podle bodů níže. Když najdeš chybu, napiš Claude konkrétně, co je špatně, a nech tabulku přepočítat.</li>
+</ol>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Rozpětí ceny</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b1-1">Kopírovat</button></div>
+<pre id="p-b1-1">Použij skill reserse-prodejni-ceny.
+Klient prodává byt 3+1, 74 m² podlahové plochy, Plzeň-Slovany, panelový dům, 4. patro z 8, výtah, po částečné rekonstrukci (kuchyň a koupelna 2021, okna původní plastová).
+Byt je 11 měsíců v nabídce za 5 490 000 Kč a neprodal se.
+Všechny plochy porovnávej jako podlahová plocha bytu bez balkonu, lodžie a sklepa.
+V příloze je export z oceňovacího nástroje, výstup z cenové mapy, tabulka inzerátů a dva inzeráty jako obrázky.
+Připrav tabulku srovnatelných nabídek s cenou za m² a doporučené rozpětí prodejní ceny se zdůvodněním pro klienta.
+Čísla ber jen z příloh. Co v přílohách není, napiš jako chybějící údaj.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Když Claude skill nepoužil</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b1-2">Kopírovat</button></div>
+<pre id="p-b1-2">Použij skill reserse-prodejni-ceny a udělej to znovu.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Oprava čísla, příklad z cvičení</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b1-3">Kopírovat</button></div>
+<pre id="p-b1-3">U inzerátu 4 je plocha 75 m², balkon je uvedený zvlášť. Přepočítej tabulku.</pre>
+</div>
+<h3>Šablona tabulky</h3>
+<table>
+<thead><tr><th>Sloupec</th><th>Co do něj patří</th></tr></thead>
+<tbody>
+<tr><td>nabídka</td><td>pořadí nebo název inzerátu</td></tr>
+<tr><td>zdroj</td><td>soubor nebo obrázek, odkud údaj je</td></tr>
+<tr><td>dispozice</td><td>2+kk, 3+1 a podobně</td></tr>
+<tr><td>plocha v inzerátu</td><td>jak ji uvádí inzerát</td></tr>
+<tr><td>plocha pro srovnání</td><td>podlahová plocha bez balkonu, lodžie a sklepa</td></tr>
+<tr><td>cena</td><td>nabídková cena z inzerátu</td></tr>
+<tr><td>cena za m²</td><td>cena dělená plochou pro srovnání</td></tr>
+<tr><td>dny v inzerci</td><td>jak dlouho je byt v nabídce</td></tr>
+<tr><td>lokalita</td><td>čtvrť</td></tr>
+<tr><td>stav</td><td>původní, po rekonstrukci, novostavba</td></tr>
+<tr><td>srovnatelná</td><td>ano, nebo důvod, proč ji vyřadit</td></tr>
+</tbody>
+</table>
+<p>Pod tabulkou má být průměr a medián ceny za m² jen ze srovnatelných nabídek, doporučené rozpětí se zdůvodněním a seznam chybějících údajů.</p>
+<h3>Když skill nejde nahrát</h3>
+<p>Vlož tento text do instrukcí projektu Odhady a v promptu vynech první řádek. Claude pak postup převezme z instrukcí projektu.</p>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Text skillu do instrukcí projektu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b1-skill">Kopírovat</button></div>
+<pre id="p-b1-skill">Použij tento postup, když poradce chce doporučené rozpětí prodejní ceny bytu a v příloze má export z oceňovacího nástroje, výstup z cenové mapy a inzeráty (tabulka, PDF nebo obrázky).
+
+Postup:
+
+1. Vypiš všechny přílohy a co v každé je (export ocenění, cenová mapa, tabulka inzerátů, jednotlivé inzeráty z obrázků). Co nejde přečíst, napiš.
+2. Sestav tabulku s těmito sloupci: nabídka, zdroj (soubor nebo obrázek), dispozice, plocha v inzerátu, plocha pro srovnání, cena, cena za m², dny v inzerci, lokalita, stav, srovnatelná ano/ne a proč.
+3. Zvol jednu definici plochy: podlahová plocha bez balkonu, lodžie a sklepa. Kde je v ploše z inzerátu lodžie nebo balkon, odečti je a napiš, že jsi to udělal. Cenu za m2 počítej vždy z plochy pro srovnání.
+4. Nesrovnatelné nabídky (jiná dispozice, jiná čtvrť, výrazně jiný stav) nech v tabulce, ale vyřaď je z průměru a mediánu a u každé napiš důvod.
+5. Ze srovnatelných nabídek spočítej průměr a medián ceny za m2.
+6. Rozlišuj kupní ceny a nabídkové ceny. Cenová mapa vychází ze skutečných kupních cen a má zpoždění, inzeráty ukazují nabídkové ceny, které bývají vyšší. Export z oceňovacího nástroje je jen jeden ze zdrojů, rozpětí urči ze všech příloh.
+7. Navrhni doporučené rozpětí prodejní ceny a zdůvodni ho tak, aby tomu klient rozuměl. Zmiň, jak dlouho je byt v nabídce, jako údaj o trhu.
+8. Chybějící údaje vypiš. Nic nedomýšlej a nepoužívej čísla, která nejsou v přílohách.
+9. Na konec napiš větu: Jde o orientační analýzu z nabídek a cenové mapy, která nenahrazuje znalecký posudek.</pre>
+</div>
+<h3>Co AI umí dobře</h3>
+<p>Přečte najednou PDF export, tabulku inzerátů i obrázek inzerátu a dá je do jedné tabulky. Spočítá cenu za m² u každé nabídky, průměr i medián. Upozorní na nabídku, která vybočuje, třeba dlouho v inzerci nebo v jiném stavu. Zdůvodnění rozpětí napíše tak, že mu klient rozumí.</p>
+<h3>Kde AI chybuje</h3>
+<p>Z obrázku inzerátu špatně přečte plochu nebo cenu. Bez podkladu si srovnatelné nabídky nebo cenu z cenové mapy domyslí. Bere nabídkovou cenu jako prodejní, i když cenová mapa počítá z kupních cen se zpožděním a inzerce je výš. Porovná plochy, které jsou různě definované, například s lodžií a bez ní. Za srovnatelný vezme byt jiné dispozice, v jiné čtvrti nebo ve výrazně jiném stavu.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Plochu, cenu a počet dní v inzerci u každé nabídky proti zdrojovému souboru.</li>
+<li>Že všechny plochy mají stejnou definici.</li>
+<li>Cenu za m² aspoň u dvou nabídek ručně: cena dělená plochou.</li>
+<li>Že srovnatelné nabídky jsou ze stejné lokality a podobné dispozice.</li>
+<li>Doporučené rozpětí proti vlastní znalosti trhu.</li>
+<li>Že výstup pro klienta nevypadá jako znalecký posudek.</li>
+</ul>
+</section>
+
+<section data-blok="b2" id="b2">
+<h2>Blok 2: Rozvaha investiční nemovitosti</h2>
+<p class="meta">Projekt v Claude: Investice. Výsledek je výpočet splátky, cash flow a hodnoty bytu po 10, 15, 20 a 30 letech, HTML onepager s posuvníky a PDF na A4 pro klienta.</p>
+<h3>Postup</h3>
+<ol>
+<li>V projektu Investice otevři nový chat.</li>
+<li>Přilož podklad developera a obě šablony z balíčku, <code>b2_sablona_onepager.html</code> a <code>b2_sablona_a4_pro_klienta.html</code>.</li>
+<li>Vlož prompt s parametry a odešli. U vlastního případu přepiš parametry. Stejný text je v souboru <code>b2_parametry.txt</code>.</li>
+<li>Dalšími dvěma prompty nech udělat onepager a PDF. Když PDF nevznikne jako soubor, otevři onepager v Safari a vytiskni ho do PDF.</li>
+<li>Onepager stáhni a otevři v Safari. V náhledu v aplikaci posuvníky fungovat nemusí.</li>
+<li>Zkontroluj splátku a jeden rok cash flow podle bodů níže.</li>
+</ol>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Výpočet z parametrů</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-1">Kopírovat</button></div>
+<pre id="p-b2-1">Jsi finanční poradce a připravuješ pro klienta modelaci investičního bytu.
+Podklad: přiložený PDF podklad developera.
+Parametry:
+- cena bytu 4 000 000 Kč, vlastní zdroje 30 %, zbytek investiční hypotéka
+- úrok 5 % ročně, fixace 5 let, splatnost 30 let, anuitní splátka měsíčně
+- po skončení fixace počítej se stejnou sazbou a napiš to jako předpoklad
+- nájem 15 000 Kč měsíčně, roste o 2 % ročně od druhého roku
+- byt bez nájemníka 0,5 měsíce ročně
+- fond oprav 1 100 Kč měsíčně, správa 750 Kč měsíčně, pojištění nemovitosti 1 800 Kč ročně, daň z nemovitosti 1 200 Kč ročně; náklady rostou s inflací od druhého roku
+- hodnota bytu roste o 5 % ročně, inflace 2 % ročně
+Postup:
+1. Spočítej úvěr, LTV a měsíční splátku.
+2. Spočítej cash flow po letech: nájem minus výpadek nájmu, minus náklady, minus splátky.
+3. Spočítej hodnotu bytu, zůstatek úvěru a vlastní kapitál po 10, 15, 20 a 30 letech, nominálně i v dnešních cenách.
+4. Vypiš všechny předpoklady výpočtu.
+Výstup: tabulka po krocích, čísla v Kč zaokrouhlená na koruny.
+Nesmíš: vymýšlet parametry, které tu nejsou, a slibovat výnos. Daň z příjmu z nájmu nepočítej, napiš, že ji model neobsahuje.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Onepager s posuvníky</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-2">Kopírovat</button></div>
+<pre id="p-b2-2">Teď z výpočtu udělej responzivní HTML onepager podle přiložené šablony. Posuvníky: vlastní zdroje, růst hodnoty bytu, inflace. Výchozí hodnoty posuvníků jsou parametry výše.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">PDF pro klienta</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-3">Kopírovat</button></div>
+<pre id="p-b2-3">Udělej z výpočtu PDF na A4 na výšku podle šablony A4 pro klienta, se stejnými čísly jako onepager při výchozích hodnotách.</pre>
+</div>
+<p>Penzijní spoření je druhá modelace pro téhož klienta. S bytem ho nesrovnávej, byt váže 1,2 mil. Kč vlastních zdrojů a penzijní spoření ne.</p>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Penzijní spoření jako druhá modelace</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-4">Kopírovat</button></div>
+<pre id="p-b2-4">Spočítej pro klienta penzijní spoření: vlastní vklad 3 000 Kč měsíčně, příspěvek zaměstnavatele 1 000 Kč měsíčně, státní příspěvek a daňová úspora podle aktuálních pravidel, daňovou úsporu každý rok reinvestuj.
+Tři scénáře výnosu: 2 %, 4 % a 6 % ročně. Horizonty 10, 15, 20 a 30 let.
+U každého scénáře ukaž zvlášť, kolik udělá vlastní vklad, státní příspěvek, příspěvek zaměstnavatele a reinvestovaná daňová úspora.
+Napiš, jaké hodnoty státního příspěvku a daňového odpočtu jsi použil a k jakému datu platí.</pre>
+</div>
+<h3>Šablona tabulky</h3>
+<p>Cash flow po letech, jeden řádek na rok:</p>
+<table>
+<thead><tr><th>Sloupec</th><th>Co do něj patří</th></tr></thead>
+<tbody>
+<tr><td>rok</td><td>1, 2, 3 až do konce splatnosti</td></tr>
+<tr><td>nájem za rok</td><td>měsíční nájem krát 12, od druhého roku s růstem</td></tr>
+<tr><td>výpadek nájmu</td><td>měsíce bez nájemníka</td></tr>
+<tr><td>náklady</td><td>fond oprav, správa, pojištění a daň z nemovitosti</td></tr>
+<tr><td>splátky za rok</td><td>měsíční splátka krát 12</td></tr>
+<tr><td>cash flow</td><td>za rok a za měsíc</td></tr>
+</tbody>
+</table>
+<p>Hodnota po 10, 15, 20 a 30 letech, jeden řádek na horizont:</p>
+<table>
+<thead><tr><th>Sloupec</th><th>Co do něj patří</th></tr></thead>
+<tbody>
+<tr><td>horizont</td><td>10, 15, 20, 30 let</td></tr>
+<tr><td>hodnota bytu</td><td>nominálně a v dnešních cenách</td></tr>
+<tr><td>zůstatek úvěru</td><td>kolik zbývá splatit</td></tr>
+<tr><td>vlastní kapitál</td><td>hodnota bytu minus zůstatek úvěru, nominálně a v dnešních cenách</td></tr>
+</tbody>
+</table>
+<h3>Co AI umí dobře</h3>
+<p>Z parametrů sestaví anuitní splátku, cash flow po letech a hodnotu bytu po 10, 15, 20 a 30 letech nominálně i v dnešních cenách. Udělá onepager s posuvníky, který se na mobilu přizpůsobí šířce. Popíše scénáře srozumitelně pro klienta.</p>
+<h3>Kde AI chybuje</h3>
+<p>Splete roční a měsíční úrok ve splátce. Počítá jednu sazbu na celých 30 let, i když se po fixaci mění. Zamění nominální hodnotu a hodnotu v dnešních cenách. Vynechá náklady, které v zadání nejsou: fond oprav, měsíce bez nájemníka, daň z nájmu, pojištění a daň z nemovitosti, správu. Použije zastaralé limity LTV a DTI. Onepager při výchozích hodnotách ukáže jiná čísla než tabulka v PDF. U penzijní varianty použije zastaralý státní příspěvek nebo daňový odpočet.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Měsíční splátku proti hypoteční kalkulačce.</li>
+<li>Předpoklad sazby po skončení fixace.</li>
+<li>LTV a DTI proti aktuálnímu doporučení ČNB a podmínkám banky.</li>
+<li>Jeden rok cash flow ručně: nájem minus výpadek, minus náklady, minus splátky.</li>
+<li>Že onepager při výchozích hodnotách ukazuje stejná čísla jako PDF.</li>
+<li>Že výstup uvádí předpoklady výpočtu a říká, že jde o modelaci a výnos není zaručený.</li>
+<li>U penzijní varianty zákonné parametry proti aktuálnímu zdroji, třeba u penzijní společnosti nebo na webu MF.</li>
+</ul>
+<p>Na cvičném bytu vychází měsíční splátka 15 031 Kč, cash flow prvního roku −33 072 Kč a LTV 70 %.</p>
+</section>
+
+<section data-blok="b3" id="b3">
+<h2>Blok 3: Porovnání pojištění</h2>
+<p class="meta">Projekt v Claude: Pojištění. Výsledek je tabulka stávající a navrhované smlouvy s argumenty, nevýhodami a disclaimery a vysvětlení podmínek lidskou řečí.</p>
+<h3>Postup</h3>
+<ol>
+<li>Stávající smlouvu nejdřív anonymizuj, postup je v části <a href="#nedavat">Co do AI nedávat</a>.</li>
+<li>V projektu Pojištění otevři nový chat.</li>
+<li>Přilož navrhovanou nabídku a pojistné podmínky obou pojišťoven, aspoň výtah s výlukami, čekacími dobami a limity plnění. Když nabídka obsahuje údaje klienta, anonymizuj i ji. Stávající smlouvu nepřikládej jako soubor.</li>
+<li>Vlož prompt, místo hranaté závorky dole vlož anonymizovaný text smlouvy a odešli.</li>
+<li>Projdi tabulku řádek po řádku proti smlouvě, nabídce a podmínkám.</li>
+<li>Pro vysvětlení podmínek klientovi použij druhý prompt. Cvičný článek nahraď článkem, který chceš vysvětlit.</li>
+</ol>
+<p>Disclaimery v promptu jsou vzorové. Vzorové znění, závazné znění dává compliance BC.</p>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Srovnání smluv</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b3-1">Kopírovat</button></div>
+<pre id="p-b3-1">Jsi finanční poradce. Porovnej stávající smlouvu klienta (anonymizovaný text níže) s navrhovanou nabídkou (příloha) podle výtahu z pojistných podmínek obou pojišťoven (příloha).
+1. Tabulka: riziko, pojistná částka, limit plnění, čekací doba, výluky, pojistné. Stávající a navrhovaná vždy vedle sebe.
+2. Argumenty pro klienta, proč navrhovanou smlouvu zvážit.
+3. U každého argumentu nevýhody navrhovaného řešení.
+4. Zvlášť: co klient ztratí, když stávající smlouvu ukončí.
+5. Na konec dej tyto disclaimery beze změny:
+- Srovnání je modelové a nenahrazuje pojistné podmínky.
+- Před ukončením stávající smlouvy zvažte ztrátu uplynulých čekacích dob a nové posouzení zdravotního stavu.
+- Doporučení vychází z informací, které klient sdělil ke dni zpracování. Když se změní, je potřeba doporučení projít znovu.
+Údaje ber jen ze smlouvy, nabídky a podmínek. Co v nich není, napiš „neuvedeno“. Nepiš jednostranně ve prospěch nové smlouvy.
+
+Stávající smlouva:
+[sem vlož anonymizovaný text]</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Vysvětlení podmínek lidskou řečí</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b3-2">Kopírovat</button></div>
+<pre id="p-b3-2">Vysvětli klientovi lidskou řečí tento článek ze stávajících pojistných podmínek. Krátce, bez odborných slov, a nepřidávej nic, co v článku není:
+Pojistitel neposkytne plnění z pojištění pracovní neschopnosti, vznikla-li pracovní neschopnost v čekací době, kterou se rozumí doba 2 měsíců od počátku pojištění, nebo v důsledku psychické poruchy; plnění náleží od 29. dne trvání pracovní neschopnosti, nejdéle však za 365 dní jedné pracovní neschopnosti, a pojistitel je oprávněn plnění snížit, porušil-li pojištěný povinnost dodržovat léčebný režim.</pre>
+</div>
+<h3>Šablona tabulky</h3>
+<p>Jeden řádek na riziko, u každého sloupce hodnota stávající a navrhované smlouvy vedle sebe:</p>
+<table>
+<thead><tr><th>Sloupec</th><th>Co do něj patří</th></tr></thead>
+<tbody>
+<tr><td>riziko</td><td>třeba smrt, invalidita, pracovní neschopnost</td></tr>
+<tr><td>pojistná částka</td><td>částka ze smlouvy a z nabídky</td></tr>
+<tr><td>limit plnění</td><td>z pojistných podmínek</td></tr>
+<tr><td>čekací doba</td><td>z pojistných podmínek</td></tr>
+<tr><td>výluky</td><td>z pojistných podmínek</td></tr>
+<tr><td>pojistné</td><td>měsíčně</td></tr>
+</tbody>
+</table>
+<p>Pod tabulkou mají být argumenty pro klienta, u každého nevýhody, zvlášť co klient ztratí ukončením stávající smlouvy a na konci disclaimery beze změny.</p>
+<h3>Co AI umí dobře</h3>
+<p>Ze dvou smluv udělá tabulku rizik, pojistných částek, výluk a pojistného vedle sebe. Najde rozdíly ve výlukách a čekacích dobách. Napíše argumenty pro klienta a na požádání i nevýhody. Přepíše odstavec podmínek do běžné češtiny.</p>
+<h3>Kde AI chybuje</h3>
+<p>Srovná smlouvy bez pojistných podmínek a výluky si domyslí. Přehlédne výluku nebo čekací dobu, která je v pojistných podmínkách nebo v jiné části smlouvy. Vynechá nevýhody ukončení stávající smlouvy: nové čekací doby, nové zdravotní posouzení, vyšší vstupní věk. Splete pojistnou částku a limit plnění. Doplní riziko, které ve smlouvě není. Argumenty napíše jednostranně ve prospěch navrhované smlouvy. Bez výslovného zadání disclaimer vynechá. Při zjednodušení podmínky změní její význam.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Že z textu před vložením zmizelo jméno, rodné číslo, adresa a číslo smlouvy, i v podpisu na konci.</li>
+<li>Každý řádek tabulky proti smlouvě i pojistným podmínkám.</li>
+<li>Že jsou uvedené nevýhody navrhovaného řešení a nevýhody ukončení stávající smlouvy.</li>
+<li>Že disclaimery jsou beze změny a odpovídají tomu, co BC a distribuce pojištění vyžadují. Závazné znění dává compliance BC.</li>
+<li>Že vysvětlení podmínek pro klienta neříká nic jiného než smlouva.</li>
+</ul>
+</section>
+
+<section data-blok="b4" id="b4">
+<h2>Blok 4: Zápis z jednání</h2>
+<p class="meta">Projekt v Claude: Zápisy. Výsledek je zápis do Poznámek, úkoly s vlastníkem a termínem a 3 až 4 návrhy termínu další schůzky. Zápis je pro tvoji potřebu.</p>
+<h3>Postup</h3>
+<ol>
+<li>V projektu Zápisy otevři nový chat a vlož prompt.</li>
+<li>U skutečné schůzky přepiš ve třetím řádku promptu den a datum schůzky.</li>
+<li>Místo první hranaté závorky vlož poznámky, nebo je nadiktuj. Na Macu diktováním macOS, na iPadu mikrofonem na klávesnici. Mikrofon přímo v aplikaci Claude češtinu neumí.</li>
+<li>Místo druhé hranaté závorky vlož svoje volná okna v kalendáři a odešli.</li>
+<li>Zápis zkopíruj do Poznámek. Stačí, když jsou úkoly a termíny v Poznámkách. Přepsat je ručně do Připomínek a Kalendáře je nepovinné.</li>
+</ol>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Zápis, úkoly a termíny</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b4-1">Kopírovat</button></div>
+<pre id="p-b4-1">Z poznámek ze schůzky níže udělej zápis, který vložím do Poznámek:
+1. témata, 2. dohody, 3. úkoly. U každého úkolu vlastník a termín jako datum.
+Schůzka byla čtvrtek 19. 11. 2026, podle toho převeď „do úterý“, „za 14 dní“ a podobně.
+Když termín nezazněl, napiš „termín nezazněl“. Nic nedomýšlej a nepřidávej úkoly, které v poznámkách nejsou.
+Nepiš jména klientů.
+Pak z volných termínů níže navrhni 3 až 4 termíny další schůzky: schůzka trvá 60 minut, před ní i po ní chci 30 minut rezervu, schůzka i s rezervou musí být celá uvnitř volného okna. Ber jen termíny ze seznamu a respektuj přání klienta z poznámek.
+
+Poznámky:
+[sem vlož nebo nadiktuj poznámky]
+
+Volné termíny:
+[sem vlož volné termíny]</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Cvičné poznámky ze schůzky</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b4-2">Kopírovat</button></div>
+<pre id="p-b4-2">schůzka čtvrtek 19. 11. 2026, kancelář, revize životka a ten investiční byt
+klient chce srovnání stávající smlouvy s tou nabídkou od Bety, pošlu mu to do úterý
+pojistné teď platí 1 450 Kč měsíčně, nabídka vychází na 1 290 Kč, ale garance jen pět let, musím mu to říct
+upozornit ho, že u nové smlouvy běží čekací doby znovu
+byt: ten 2+kk na investici, třetí nemovitost, takže investiční hypotéka
+dodá výpis zůstatků obou hypoték, do konce měsíce
+já zjistím u banky podmínky investiční hypotéky, LTV a DTI, za 14 dní
+vlastní zdroje si rozmyslí, až se vrátí z hor
+manželka by taky chtěla projít svoji smlouvu, ale to až někdy příště
+další schůzka zhruba za dva týdny, hodina stačí, ideálně dopoledne, v pondělí ráno před devátou ne</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Cvičné volné termíny</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b4-3">Kopírovat</button></div>
+<pre id="p-b4-3">pondělí 23. 11. 2026, 08:00 až 09:30
+úterý 24. 11. 2026, 13:00 až 16:00
+středa 25. 11. 2026, 09:00 až 11:30
+čtvrtek 26. 11. 2026, 14:00 až 15:30
+pondělí 30. 11. 2026, 08:30 až 11:00
+středa 2. 12. 2026, 10:00 až 12:00
+pátek 4. 12. 2026, 09:00 až 12:00</pre>
+</div>
+<h3>Šablona zápisu</h3>
+<table>
+<thead><tr><th>Část</th><th>Co do ní patří</th></tr></thead>
+<tbody>
+<tr><td>témata</td><td>o čem se mluvilo</td></tr>
+<tr><td>dohody</td><td>na čem ses s klientem shodl</td></tr>
+<tr><td>úkoly</td><td>úkol, vlastník a termín jako datum, nebo „termín nezazněl“</td></tr>
+<tr><td>další schůzka</td><td>3 až 4 termíny z volných oken, i s rezervou celé uvnitř okna</td></tr>
+</tbody>
+</table>
+<h3>Co AI umí dobře</h3>
+<p>Z neučesaného diktátu udělá zápis s tématy, dohodami a úkoly. Vytáhne úkoly s termíny a vlastníkem. Z dodaného seznamu volných termínů vybere sloty s rezervou. Upraví text tak, aby šel rovnou vložit do Poznámek.</p>
+<h3>Kde AI chybuje</h3>
+<p>Diktování přepíše jména, čísla a částky špatně. Model doplní úkol nebo termín, který na schůzce nezazněl. „V úterý“ nebo „za 14 dní“ převede na špatné datum. Navrhne slot mimo dodaný seznam nebo bez rezervy.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Každý termín, částku a jméno proti tomu, co zaznělo.</li>
+<li>Že úkol bez zmíněného termínu nemá datum a zmínka bez dohody není úkol.</li>
+<li>Že v diktátu ani v zápisu nejsou jména klientů a rodná čísla.</li>
+<li>Že úkoly mají správného vlastníka.</li>
+<li>Navržené sloty proti svému skutečnému kalendáři, než je pošleš.</li>
+</ul>
+</section>
+
+<section data-blok="b5" id="b5">
+<h2>Blok 5: Brand skill</h2>
+<p class="meta">Výsledek je vlastní skill <code>muj-styl</code> s barvami, písmem, tónem, patičkou a disclaimerem a výstupy pro klienta v tomto vzhledu. Každý si dělá vlastní styl. Jestli smíš v klientském výstupu použít logo nebo vizuál BC, určují pravidla BC.</p>
+<h3>Postup</h3>
+<ol>
+<li>Vyplň pracovní list „můj styl“ níže, nebo soubor <code>b5_muj_styl.txt</code> z balíčku. Piš jen svoje pracovní údaje, žádné údaje klientů. Jak může vyplněný list vypadat, ukazuje <code>b5_vzor_vyplneni.txt</code>. Ten do Claude nevkládej a údaje fiktivní poradkyně z něj nepřepisuj.</li>
+<li>Skill vytvoř jednou ze tří cest. Nejkratší je Customize › Skills › „+“ › „Create skill“: vlož vyplněný list a skill pojmenuj <code>muj-styl</code>. Nebo nech Claude vyrobit ZIP prvním promptem níže a nahraj ho přes Customize › Skills › „+“ › „Upload a skill“. Když nejde ani jedno, vlož vyplněný list do instrukcí projektu, ve kterém výstupy děláš. Vzhled pak Claude bere z instrukcí projektu.</li>
+<li>Zkontroluj, že je skill v seznamu skillů.</li>
+<li>Otevři chat s výstupem, který chceš upravit, a použij některý z promptů níže.</li>
+<li>Když chceš změnit pravidlo, uprav skill a v novém chatu ověř, že se změna projevila. Když se použije stará verze, starou smaž a novou nahraj znovu.</li>
+</ol>
+<h3>Šablona: pracovní list „můj styl“</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Pracovní list</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-list">Kopírovat</button></div>
+<pre id="p-b5-list">1. Jméno a role do patičky:
+2. Kontakt do patičky (pracovní e-mail, telefon):
+3. Hlavní barva (název nebo kód, třeba tmavě modrá #1F4E79):
+4. Doplňková barva:
+5. Písmo nadpisů:
+6. Písmo textu:
+7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů):
+8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání):
+9. Rozloučení v mailu:
+10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové):
+11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji):
+12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem):</pre>
+</div>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Skill jako ZIP z pracovního listu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-1">Kopírovat</button></div>
+<pre id="p-b5-1">Z pracovního listu níže vyrob skill jako ZIP ke stažení.
+V kořeni ZIPu je složka muj-styl a v ní soubor SKILL.md.
+SKILL.md začíná hlavičkou:
+---
+name: muj-styl
+description: Můj styl pro výstupy pro klienty, tedy barvy, písmo, tón, patička a disclaimer. Použij ho na každé PDF, onepager a mail pro klienta.
+---
+Pod hlavičku napiš pravidla z listu: barvy s kódem, písma, tón, oslovení a rozloučení, patičku a disclaimer doslova, co nechci, kde je patička a disclaimer.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">PDF ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-2">Kopírovat</button></div>
+<pre id="p-b5-2">Použij můj styl a udělej z tohoto výstupu PDF na A4 na výšku pro klienta.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Onepager ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-3">Kopírovat</button></div>
+<pre id="p-b5-3">Stejný výstup udělej jako responzivní HTML onepager v mém stylu.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Dva skilly najednou</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-4">Kopírovat</button></div>
+<pre id="p-b5-4">Použij skill reserse-prodejni-ceny a můj styl.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Follow-up mail po schůzce</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-5">Kopírovat</button></div>
+<pre id="p-b5-5">Použij můj styl. Napiš klientovi follow-up mail po schůzce podle zápisu výše.
+Jen to, co na schůzce zaznělo: co pošlu a do kdy, co potřebuji od klienta a do kdy, návrh termínů další schůzky.
+Mail neodesílej, zkopíruji si ho.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Nová verze skillu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-6">Kopírovat</button></div>
+<pre id="p-b5-6">Uprav skill muj-styl takto: … a dej mi nový ZIP</pre>
+</div>
+<p>Mail Claude neodesílá. Přečti si ho, zkopíruj a pošli sám.</p>
+<h3>Co AI umí dobře</h3>
+<p>Z pracovního listu „můj styl“ vyrobí skill s barvami, písmem, tónem, patičkou a disclaimerem. Použije ho na PDF, HTML onepager i text mailu a drží stejný vzhled. Po změně pravidla skill přepíše.</p>
+<h3>Kde AI chybuje</h3>
+<p>Skill se nevyvolá, protože zadání neodpovídá jeho popisu. Pomůže napsat „použij můj styl“ nebo název skillu. U delšího výstupu vynechá patičku nebo disclaimer. Barvy převede na jiný odstín. Po nahrání nové verze použije starou. Tón mailu přežene do příliš formálního nebo příliš familiárního.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Že výstup má patičku a disclaimer přesně podle tvého listu, na každé straně, kde mají být.</li>
+<li>Že barvy a písmo odpovídají listu.</li>
+<li>Že se použila aktuální verze skillu.</li>
+<li>Čitelnost a kontrast PDF vytištěného i na mobilu.</li>
+<li>Že follow-up mail neobsahuje nic, co na schůzce nezaznělo.</li>
+</ul>
+</section>
+
+<section id="skilly">
+<h2>Skilly a projekty</h2>
+<h3>Projekt</h3>
+<p>Jeden projekt je pro jeden typ práce: odhady, investice, pojištění, zápisy. Projekt má instrukce, které Claude čte v každém chatu projektu, a soubory, ke kterým se vrací.</p>
+<ol>
+<li>Projekt založíš v Claude přes Projects a New project.</li>
+<li>Do instrukcí napiš, co má Claude v projektu dělat vždy, třeba „Čísla ber jen z příloh. Co v přílohách není, napiš jako chybějící údaj.“</li>
+<li>Do souborů projektu dej vzory a šablony. Klientské dokumenty tam nepatří.</li>
+<li>Na každý úkol otevři v projektu nový chat a staré chaty průběžně maž.</li>
+</ol>
+<h3>Skill</h3>
+<p>Skill je postup, který fungoval, uložený tak, aby ho Claude příště použil sám. Hodí se na práci, kterou děláš opakovaně, a na vzhled všech výstupů pro klienta.</p>
+<ol>
+<li>Skill vytvoříš tlačítkem Customize › Skills › „+“ › „Create skill“, nebo si od Claude necháš vyrobit ZIP promptem z bloku 5.</li>
+<li>ZIP nahraješ přes Customize › Skills › „+“ › „Upload a skill“. Nerozbaluj ho. V jeho kořeni má být složka skillu se souborem <code>SKILL.md</code>.</li>
+<li>Jestli se skill použije sám, záleží na jeho popisu. Když se nepoužije, napiš do zadání „Použij skill“ a jeho název.</li>
+<li>Po úpravě nahraj novou verzi a v novém chatu ověř, že se změna projevila.</li>
+<li>Kolegovi skill pošli jako ZIP a on si ho nahraje stejně. Sdílení odkazem v týmu je jen na tarifech Team a Enterprise.</li>
+<li>Když skill nejde vytvořit ani nahrát, vlož jeho text do instrukcí projektu.</li>
+</ol>
+</section>
+
+<section id="chyby">
+<h2>Kde AI chybuje nejčastěji</h2>
+<ul>
+<li>Špatně přečte čísla z obrázku nebo z PDF: plochu, cenu, částku.</li>
+<li>Domyslí, co v podkladech není: srovnatelnou nabídku, výluku, úkol nebo termín.</li>
+<li>Zamění podobné pojmy: nabídkovou a kupní cenu, pojistnou částku a limit plnění, roční a měsíční úrok, nominální hodnotu a hodnotu v dnešních cenách.</li>
+<li>Relativní termín jako „do úterý“ nebo „za 14 dní“ převede na špatné datum.</li>
+<li>Použije zastaralá pravidla, třeba limity LTV a DTI, státní příspěvek nebo daňový odpočet. Ověř je u aktuálního zdroje.</li>
+<li>Píše jednostranně ve prospěch nového řešení a bez výslovného zadání vynechá nevýhody a disclaimer.</li>
+<li>U delšího výstupu vynechá patičku nebo disclaimer.</li>
+<li>V dlouhém chatu dává horší výsledky.</li>
+</ul>
+<p>Když chybu najdeš, napiš Claude, které číslo nebo údaj je špatně a jaký má být, a nech výstup opravit. Opravený výstup zkontroluj znovu.</p>
+</section>
+
+<section id="slovnicek">
+<h2>Slovníček</h2>
+<table>
+<thead><tr><th>Slovo</th><th>Co znamená</th></tr></thead>
+<tbody>
+<tr><td>prompt</td><td>zadání pro Claude</td></tr>
+<tr><td>skill</td><td>uložený postup, který Claude použije sám nebo na zavolání</td></tr>
+<tr><td>ZIP</td><td>jeden soubor, ve kterém je víc souborů; skill se nahrává jako ZIP a nerozbaluje se</td></tr>
+<tr><td>instrukce projektu</td><td>pole v projektu, kam napíšeš, co má Claude dělat v každém chatu projektu</td></tr>
+<tr><td>HTML</td><td>soubor, který se otevře v prohlížeči</td></tr>
+<tr><td>onepager</td><td>jedna stránka s přehledem, v HTML s posuvníky a přizpůsobená telefonu</td></tr>
+<tr><td>Settings, Capabilities, Customize</td><td>Nastavení, oddíl s přepínači funkcí, oddíl s vlastními skilly; názvy zůstávají anglicky</td></tr>
+<tr><td>tarif</td><td>typ účtu Claude. Sdílení skillu odkazem je jen na tarifech Team a Enterprise. Když nevíš, jaký máš, napiš Tomášovi, vedoucímu týmu.</td></tr>
+<tr><td>AirDrop</td><td>posílání souborů mezi zařízeními Apple</td></tr>
+<tr><td>compliance BC</td><td>oddělení Broker Consulting, které dává závazné znění disclaimerů</td></tr>
+</tbody>
+</table>
+</section>
+
+<footer>
+<p>Workshop Umělá inteligence v praxi pro poradce Broker Consulting. Čísla, osoby a firmy v promptech jsou smyšlené.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  document.documentElement.className += " js";
+  function hlaseni(btn, text){
+    var st = btn.parentNode.querySelector(".stav");
+    if(st){ st.textContent = text; }
+  }
+  function oznac(el){
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  function zaloha(btn, el){
+    oznac(el);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    hlaseni(btn, ok ? "Zkopírováno" : "Text je označený, zkopíruj ho");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("button.kopirovat"), function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-cil"));
+      if(!el){ return; }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(el.textContent).then(function(){ hlaseni(btn, "Zkopírováno"); }, function(){ zaloha(btn, el); });
+      }else{
+        zaloha(btn, el);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

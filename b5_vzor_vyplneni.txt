@@ -1,0 +1,15 @@
+VZOR VYPLNĚNÍ PRACOVNÍHO LISTU „MŮJ STYL“
+Fiktivní poradkyně, jen ukázka struktury. Tenhle soubor do Claude nevkládej, vyplňuješ svůj list b5_muj_styl.txt.
+
+1. Jana Ukázková, finanční poradkyně
+2. jana.ukazkova@example.com, +420 601 000 002
+3. #1F4E79
+4. #E8B33A
+5. Georgia
+6. Arial
+7. věcný, vstřícný, bez superlativů; vykání; krátké věty; čísla vždy s předpoklady
+8. Dobrý den, [oslovení],
+9. S pozdravem
+10. Informace mají orientační charakter a nejsou nabídkou investičního produktu. (Vzorové znění, závazné znění dává compliance BC.)
+11. vykřičníky, superlativy, emoji
+12. patička a disclaimer na konci každé strany PDF, onepageru i mailu

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onepager investičního bytu</title>
+<!-- PRO-CLAUDE: Šablona onepageru pro blok 2 (rozvaha investiční nemovitosti). Z výpočtu v chatu udělej jedno HTML
+     s posuvníky podle této kostry. Zachovej rozvržení, třídy a id, nahraď texty v hranatých závorkách a napiš funkci
+     spocitej. Soubor musí běžet offline v Safari, bez externích knihoven, písem a obrázků. Žádné vodorovné
+     posouvání na šířce iPadu. Čísla do šablony nepiš ručně, počítá je funkce spocitej z parametrů zadání. -->
+<style>
+  :root { --hlavni: #2f3b4a; --doplnkova: #6b7785; --text: #222; --pozadi: #fff; --linka: #d5d9de; --varovani: #a15c00; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--pozadi); color: var(--text); font: 16px/1.45 Arial, Helvetica, sans-serif; }
+  .strana { max-width: 960px; margin: 0 auto; padding: 20px 16px 32px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; color: var(--hlavni); }
+  h2 { font-size: 1.1rem; margin: 24px 0 8px; color: var(--hlavni); border-bottom: 1px solid var(--linka); padding-bottom: 4px; }
+  .popis { color: var(--doplnkova); margin: 0; }
+  .posuvniky { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+  .posuvnik label { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; }
+  .posuvnik input[type=range] { width: 100%; margin: 8px 0 0; }
+  .cisla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .cislo { border: 1px solid var(--linka); border-radius: 6px; padding: 10px 12px; }
+  .cislo .hodnota { font-size: 1.5rem; font-weight: bold; color: var(--hlavni); overflow-wrap: anywhere; }
+  .cislo .nazev { color: var(--doplnkova); font-size: 0.9rem; }
+  .upozorneni { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--varovani); background: #fff6e8; color: var(--varovani); }
+  .upozorneni[hidden] { display: none; }
+  .tabulka { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--linka); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--doplnkova); font-weight: normal; vertical-align: bottom; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  .modelace { margin-top: 16px; font-weight: bold; }
+  .paticka { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--linka); color: var(--doplnkova); font-size: 0.85rem; }
+  @media (max-width: 520px) { h1 { font-size: 1.3rem; } .cislo .hodnota { font-size: 1.25rem; } }
+</style>
+</head>
+<body>
+<main class="strana">
+  <h1 id="nadpis">[Nadpis: investiční byt, dispozice a lokalita]</h1>
+  <p class="popis" id="popis">[Popis bytu jednou větou: dispozice, plocha, lokalita, cena]</p>
+
+  <h2>Posuvníky</h2>
+  <div class="posuvniky">
+    <div class="posuvnik">
+      <label for="p-vlastni">Vlastní zdroje <output id="o-vlastni"></output></label>
+      <input type="range" id="p-vlastni" min="20" max="50" step="5" value="30">
+    </div>
+    <div class="posuvnik">
+      <label for="p-rust">Růst hodnoty bytu ročně <output id="o-rust"></output></label>
+      <input type="range" id="p-rust" min="0" max="8" step="0.5" value="5">
+    </div>
+    <div class="posuvnik">
+      <label for="p-inflace">Inflace ročně <output id="o-inflace"></output></label>
+      <input type="range" id="p-inflace" min="0" max="5" step="0.5" value="2">
+    </div>
+  </div>
+
+  <h2>Klíčová čísla</h2>
+  <div class="cisla">
+    <div class="cislo"><div class="hodnota" id="k-splatka">–</div><div class="nazev">měsíční splátka</div></div>
+    <div class="cislo"><div class="hodnota" id="k-cashflow">–</div><div class="nazev">cash flow 1. roku měsíčně</div></div>
+    <div class="cislo"><div class="hodnota" id="k-ltv">–</div><div class="nazev">LTV</div></div>
+  </div>
+  <p class="upozorneni" id="upozorneni-ltv" hidden>LTV je nad doporučením ČNB pro investiční hypotéky (70 %).</p>
+
+  <h2>Hodnota bytu po letech</h2>
+  <div class="tabulka">
+    <table>
+      <thead>
+        <tr><th>Za kolik let</th><th>Hodnota bytu</th><th>Hodnota v dnešních cenách</th><th>Zůstatek úvěru</th><th>Vlastní kapitál</th><th>Celkový výnos</th><th>Celkový výnos v dnešních cenách</th></tr>
+      </thead>
+      <tbody id="horizonty"></tbody>
+    </table>
+  </div>
+
+  <h2>Předpoklady</h2>
+  <ul id="predpoklady"></ul>
+  <p class="modelace">Jde o modelaci, výnos není zaručený.</p>
+
+  <!-- PRO-CLAUDE: Sem patří patička a disclaimer podle vlastního brand skillu (blok 5). Bez skillu nech prázdné. -->
+  <div class="paticka" id="paticka"></div>
+</main>
+<script>
+/* PRO-CLAUDE: Parametry výpočtu vezmi z přílohy a ze zprávy v chatu, nic nedomýšlej. Horizonty jsou 10, 15, 20 a 30 let.
+   Konvence výpočtu: anuitní splátka měsíčně z úvěru, úrok ročně děleno 12, nájem roste od 2. roku, výpadek nájmu
+   za měsíce bez nájemníka, provozní náklady rostou s inflací od 2. roku, po fixaci stejná sazba, hodnota v dnešních
+   cenách je hodnota děleno (1 + inflace) na počet let.
+   Co funkce spocitej(vstupy) vrátí: { splatka, cashflowMesicne, ltv, horizonty: [ { roky, hodnota, hodnotaDnes,
+   zustatek, kapital, vynos, vynosDnes } ], predpoklady: [ text ] }. Vstupy jsou hodnoty tří posuvníků. */
+function spocitej(vstupy) {
+  return null;
+}
+
+function formatKc(x) { return Math.round(x).toLocaleString('cs-CZ') + ' Kč'; }
+
+function vykresli(v) {
+  if (!v) { return; }
+  document.getElementById('k-splatka').textContent = formatKc(v.splatka);
+  document.getElementById('k-cashflow').textContent = formatKc(v.cashflowMesicne);
+  document.getElementById('k-ltv').textContent = v.ltv.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' %';
+  /* PRO-CLAUDE: Když je LTV vyšší než limit uvedený v upozornění, zobraz prvek upozorneni-ltv (odstraň atribut hidden). */
+  /* PRO-CLAUDE: Řádky tabulky horizonty a body seznamu predpoklady vytvoř z v.horizonty a v.predpoklady. */
+}
+
+function prepocitej() {
+  var vstupy = {
+    vlastni: parseFloat(document.getElementById('p-vlastni').value),
+    rust: parseFloat(document.getElementById('p-rust').value),
+    inflace: parseFloat(document.getElementById('p-inflace').value)
+  };
+  document.getElementById('o-vlastni').textContent = vstupy.vlastni + ' %';
+  document.getElementById('o-rust').textContent = vstupy.rust + ' %';
+  document.getElementById('o-inflace').textContent = vstupy.inflace + ' %';
+  vykresli(spocitej(vstupy));
+}
+
+['p-vlastni', 'p-rust', 'p-inflace'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', prepocitej);
+});
+prepocitej();
+</script>
+</body>
+</html>

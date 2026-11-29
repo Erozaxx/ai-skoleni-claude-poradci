@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podklad pro klienta</title>
+<!-- PRO-CLAUDE: Šablona A4 pro klienta, obecná pro blok 2 (investiční byt) i blok 3 (pojištění). Z výpočtu nebo
+     srovnání v chatu udělej HTML podle této kostry a z něj PDF na A4 na výšku, tisk na bílém. Zachovej pořadí oddílů,
+     texty v hranatých závorkách nahraď. Čísla jen z výpočtu nebo ze srovnání v chatu, stejná jako ve zdrojovém
+     výstupu. Jméno klienta nepiš, stačí popis, pro koho podklad je. -->
+<style>
+  @page { size: A4 portrait; margin: 18mm; }
+  :root { --hlavni: #2f3b4a; --doplnkova: #6b7785; --linka: #c9ced4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 11pt/1.45 Arial, Helvetica, sans-serif; }
+  .strana { max-width: 794px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20pt; margin: 0 0 2mm; color: var(--hlavni); }
+  h2 { font-size: 12.5pt; margin: 6mm 0 2mm; color: var(--hlavni); border-bottom: 1px solid var(--linka); padding-bottom: 1mm; break-after: avoid; }
+  .pro-koho { color: var(--doplnkova); margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
+  th, td { text-align: left; padding: 1.5mm 2mm; border-bottom: 1px solid var(--linka); vertical-align: top; overflow-wrap: anywhere; }
+  th { color: var(--doplnkova); font-weight: normal; }
+  ul { margin: 1mm 0 0; padding-left: 5mm; }
+  .dva-sloupce { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .podpis { margin-top: 12mm; display: flex; justify-content: space-between; gap: 8mm; }
+  .podpis div { flex: 1; border-top: 1px solid #111; padding-top: 1mm; font-size: 10pt; color: var(--doplnkova); }
+  .paticka { margin-top: 8mm; padding-top: 2mm; border-top: 1px solid var(--linka); font-size: 9pt; color: var(--doplnkova); }
+  table, .dva-sloupce, .podpis { break-inside: avoid; }
+  @media (max-width: 600px) { .dva-sloupce { grid-template-columns: 1fr; } .podpis { flex-direction: column; } }
+</style>
+</head>
+<body>
+<main class="strana">
+  <h1>[Nadpis podkladu]</h1>
+  <p class="pro-koho">[Pro koho: například klient, který zvažuje koupi investičního bytu. Bez jména.]</p>
+
+  <h2>Vstupy</h2>
+  <table>
+    <tr><th>Údaj</th><th>Hodnota</th></tr>
+    <tr><td>[Vstup]</td><td>[Hodnota]</td></tr>
+  </table>
+
+  <h2>Výsledek</h2>
+  <table>
+    <tr><th>Ukazatel</th><th>Hodnota</th></tr>
+    <tr><td>[Ukazatel]</td><td>[Hodnota]</td></tr>
+  </table>
+
+  <h2>Předpoklady a rizika</h2>
+  <ul>
+    <li>[Předpoklad nebo riziko. Uveď i to, co model neobsahuje.]</li>
+  </ul>
+
+  <h2>Výhody a nevýhody</h2>
+  <div class="dva-sloupce">
+    <div><strong>Výhody</strong><ul><li>[Výhoda]</li></ul></div>
+    <div><strong>Nevýhody</strong><ul><li>[Nevýhoda]</li></ul></div>
+  </div>
+
+  <!-- PRO-CLAUDE: Patička a disclaimer podle vlastního brand skillu (blok 5), na konci každé strany. Bez skillu nech prázdné. -->
+  <div class="paticka"></div>
+
+  <div class="podpis">
+    <div>Datum</div>
+    <div>Podpis poradce</div>
+  </div>
+</main>
+</body>
+</html>

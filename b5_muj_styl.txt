@@ -1,0 +1,19 @@
+PRACOVNÍ LIST „MŮJ STYL“
+Vyplň, jak mají vypadat a znít všechny tvoje výstupy pro klienta. Z listu pak vznikne tvůj brand skill.
+Stačí krátce. Co nevyplníš, Claude nedomýšlí. Do Claude pak vložíš celý vyplněný list.
+Jak může vyplněný list vypadat, ukazuje b5_vzor_vyplneni.txt. Údaje fiktivní poradkyně ze vzoru do svého listu nepřepisuj.
+
+1. Jméno a role do patičky:
+2. Kontakt do patičky (pracovní e-mail, telefon):
+3. Hlavní barva (název nebo kód, třeba tmavě modrá #1F4E79):
+4. Doplňková barva:
+5. Písmo nadpisů:
+6. Písmo textu:
+7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů):
+8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání):
+9. Rozloučení v mailu:
+10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové):
+11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji):
+12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem):
+
+Logo a vizuál BC: jestli je smíš v klientském výstupu použít, určují pravidla BC. Skill o tom nerozhoduje.
