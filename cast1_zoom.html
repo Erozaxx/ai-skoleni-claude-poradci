@@ -179,7 +179,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="deck">
 <section id="s1" class="slide bg-a title-slide" data-fragments="1">
 <span class="kicker">Část 1 ze 2, Zoom</span><h1>Umělá inteligence <em>v praxi</em></h1>
-<p class="lede">Bez podkladů Claude hádá. Hádá sebejistě. A ten sebejistý odhad pak podepisujete vy.</p>
+<p class="lede">Claude bez podkladů odhaduje a za doporučení klientovi odpovídáte vy.</p>
 <div class="frag" data-frag="1"><p class="lede">Tomáš Nekolný, TSP DATA</p></div>
 </section>
 <section id="s2" class="slide bg-a" data-fragments="0">
@@ -197,10 +197,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="2"><p class="lede"><span class="accent">Jaký úkol vám bere nejvíc času?</span></p></div>
 </section>
 <section id="s5" class="slide bg-a" data-fragments="2">
-<span class="kicker">Téma 1, Jak model pracuje</span><h2>Našeptávač, který přečetl skoro všechno</h2>
-<p class="lede">Claude odhaduje, jaké slovo přijde dál. Pak další. A další.</p>
+<span class="kicker">Téma 1, Jak model pracuje</span><h2>Claude předpovídá další slovo</h2>
+<p class="lede">Claude odhaduje slovo po slově, co má následovat.</p>
 <div class="frag" data-frag="1"><p class="lede">„Doporučená prodejní cena bytu 3+1 v Plzni je…“</p></div>
-<div class="frag" data-frag="2"><p class="lede"><span class="accent">Věta potřebuje číslo. Tak tam číslo dá.</span></p></div>
+<div class="frag" data-frag="2"><p class="lede"><span class="accent">Doplní číslo, které zní věrohodně.</span></p></div>
 </section>
 <section id="s6" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 1, Jak model pracuje</span><h2>Ukázka: stejná otázka dvakrát</h2>
@@ -209,16 +209,16 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section id="s7" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 1, Jak model pracuje</span><h2>Odkud se vzala čísla</h2>
 <div class="cards c2"><div class="card red"><h3>Bez podkladů</h3><p>Z toho, co zní pravděpodobně.</p></div><div class="card"><h3>S podklady</h3><p>Z vašeho exportu, cenové mapy a inzerátů.</p></div></div>
-<div class="frag" data-frag="1"><p class="lede">Jistý tón nic neříká o tom, jestli je odpověď pravda.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Podle jistého tónu nepoznáte, jestli je odpověď pravda.</p></div>
 </section>
 <section id="s8" class="slide bg-a" data-fragments="0">
 <span class="kicker">Téma 1, Jak model pracuje</span><h2>Kdy vám AI něco vymyslela?</h2>
 <p class="lede">Napište do chatu jeden případ, kdy vám AI něco vymyslela a vy jste to poznali.</p>
 </section>
 <section id="s9" class="slide bg-a" data-fragments="1">
-<span class="kicker">Téma 1, Jak model pracuje</span><h2>Pravidlo pro celý workshop</h2>
-<p class="lede"><span class="accent">Zadání, vlastní data, kontrola.</span></p>
-<div class="frag" data-frag="1"><p class="lede">Věta potřebuje číslo. Tak tam číslo dá.</p></div>
+<span class="kicker">Téma 1, Jak model pracuje</span><h2>Claude dostává vždy podklady</h2>
+<p class="lede"><span class="accent">Claude dostane zadání a vaše data. Výstup před odesláním klientovi zkontrolujete.</span></p>
+<div class="frag" data-frag="1"><p class="lede">Bez podkladů doplní číslo, které jen zní věrohodně.</p></div>
 </section>
 <section id="s10" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 2, Kontext a tokeny</span><h2>Co Claude čte s každou zprávou</h2>
@@ -226,19 +226,19 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede">Krátká otázka na konci dlouhého chatu znamená přečíst znovu celý chat.</p></div>
 </section>
 <section id="s11" class="slide bg-a" data-fragments="2">
-<span class="kicker">Téma 2, Kontext a tokeny</span><h2>Stůl se šanonem</h2>
-<div class="cards c3"><div class="card"><h3>Tři zprávy</h3><p>Claude najde, co potřebuje.</p></div><div data-frag="1" class="frag card red"><h3>Třicet zpráv o pěti věcech</h3><p>Vaše otázka se ztratí pod horou papírů. Claude si plete, co patří ke komu.</p></div><div data-frag="2" class="frag card blue"><h3>Limit</h3><p>Každá další otázka znovu čte všechno předtím.</p></div></div>
+<span class="kicker">Téma 2, Kontext a tokeny</span><h2>Dlouhý chat a limit</h2>
+<div class="cards c3"><div class="card"><h3>Krátký chat</h3><p>Claude najde, co potřebuje.</p></div><div data-frag="1" class="frag card red"><h3>Dlouhý chat o víc věcech</h3><p>Claude si plete, co ke které věci patří, a odpovídá hůř.</p></div><div data-frag="2" class="frag card blue"><h3>Limit</h3><p>S každou další otázkou Claude znovu čte všechno předtím.</p></div></div>
 </section>
 <section id="s12" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 2, Kontext a tokeny</span><h2>Nový chat na novou úlohu</h2>
 <p class="lede">Kolik různých věcí máte v nejdelším chatu? Napište do chatu číslo.</p>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Nový chat na novou úlohu.</span></p></div>
-<div class="frag" data-frag="1"><p class="lede">Když se chat točí v kruhu: nechte si shrnout, co platí, a začněte nový.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Když se chat točí v kruhu, nechte si shrnout, co platí, a začněte nový.</p></div>
 </section>
 <section id="s13" class="slide bg-a" data-fragments="2">
-<span class="kicker">Téma 3, Projekty v Claude</span><h2>Projekt je šanon na jeden typ práce</h2>
+<span class="kicker">Téma 3, Projekty v Claude</span><h2>Projekt na jeden typ práce</h2>
 <div class="cards c4"><div class="card"><h3>Odhady</h3></div><div class="card"><h3>Investice</h3></div><div class="card"><h3>Pojištění</h3></div><div class="card"><h3>Zápisy</h3></div></div>
-<div class="frag" data-frag="1"><p class="lede">Uvnitř: instrukce, vzorové podklady a pár chatů. Instrukci napíšete jednou a platí pro každý chat v projektu.</p></div>
+<div class="frag" data-frag="1"><p class="lede">V projektu je instrukce, vzorové podklady a pár chatů. Instrukci napíšete jednou a platí pro každý chat v projektu.</p></div>
 <div class="frag" data-frag="2"><p class="lede">Starý chat, který v projektu nepotřebujete, smažte.</p></div>
 </section>
 <section id="s14" class="slide bg-a" data-fragments="0">
@@ -247,7 +247,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s15" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 3, Projekty v Claude</span><h2>Váš krok: projekt Odhady</h2>
-<ul class="body-list"><li>Založte nový projekt a pojmenujte ho Odhady.</li><li>Napište mu jednu větu instrukce. Třeba: <em>Pomáháš mi s odhadem prodejní ceny bytů v Plzni.</em></li><li>Hotovo: palec nahoru. Zasekli jste se: zvednutá ruka.</li></ul>
+<ul class="body-list"><li>Založte nový projekt a pojmenujte ho Odhady.</li><li>Napište mu jednu větu instrukce. Třeba: <em>Pomáháš mi s odhadem prodejní ceny bytů v Plzni.</em></li><li>Když máte hotovo, dejte palec nahoru. Když se zaseknete, zvedněte ruku.</li></ul>
 <p class="lede">Na iPadu, když projekt v aplikaci nejde: claude.ai v Safari.</p>
 <div class="frag" data-frag="1"><p class="lede">Investice, Pojištění a Zápisy založíte v přípravě před workshopem.</p></div>
 </section>
@@ -256,13 +256,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <p class="lede">Po pauze: dobré zadání.</p>
 </section>
 <section id="s17" class="slide bg-a" data-fragments="1">
-<span class="kicker">Téma 4, Dobré zadání</span><h2>Předávka klienta před dovolenou</h2>
+<span class="kicker">Téma 4, Dobré zadání</span><h2>Co řeknete kolegovi při předávce klienta</h2>
 <ul class="body-list"><li>Kdo je klient a co chce</li><li>Co se udělalo a co dál, krok po kroku</li><li>Kde najde podklady</li><li>Co klientovi pošle a v jaké podobě</li><li>Co nesmí slíbit</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Claudovi říkáme jen: <em>Udělej rešerši.</em></p></div>
 </section>
 <section id="s18" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 4, Dobré zadání</span><h2>Ukázka: holé a dobré zadání</h2>
-<div class="cards c2"><div class="card red"><h3>Holé zadání</h3><p><em>Udělej rešerši prodejní ceny bytu na Slovanech.</em></p></div><div data-frag="1" class="frag card"><h3>Dobré zadání</h3><p>Role, postup krok za krokem, vstupy, formát výstupu a co nesmí. Stejný byt, stejné podklady.</p></div></div>
+<div class="cards c2"><div class="card red"><h3>Holé zadání</h3><p><em>Udělej rešerši prodejní ceny bytu na Slovanech.</em></p></div><div data-frag="1" class="frag card"><h3>Dobré zadání</h3><p>Role, postup krok za krokem, vstupy, formát výstupu a co nesmí. Byt i podklady jsou stejné.</p></div></div>
 </section>
 <section id="s19" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 4, Dobré zadání</span><h2>Kostra dobrého zadání</h2>
@@ -273,7 +273,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <span class="kicker">Téma 4, Dobré zadání</span><h2>Ukázka: příprava na schůzku s firmou</h2>
 <p class="lede">Smyšlená firma, první schůzka s jednatelem.</p>
 <ul class="body-list"><li>výpis z obchodního rejstříku</li><li>výroční zpráva</li><li>zprávy z regionálního tisku</li></ul>
-<div class="frag" data-frag="1"><p class="lede">Stejná kostra zadání. Výstup: jedna strana podkladů na schůzku.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Zadání má stejnou kostru, výstupem je jedna strana podkladů na schůzku.</p></div>
 </section>
 <section id="s21" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 4, Dobré zadání</span><h2>Vaše holé zadání</h2>
@@ -281,8 +281,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Napište Claudovi, co byste řekli kolegovi, když mu předáváte klienta.</span></p></div>
 </section>
 <section id="s22" class="slide bg-a" data-fragments="1">
-<span class="kicker">Téma 5, Skilly</span><h2>Skill je postup, který se osvědčil</h2>
-<p class="lede">Postup sepsaný jednou a uložený. Claude si ho vytáhne, když na takovou úlohu narazí.</p>
+<span class="kicker">Téma 5, Skilly</span><h2>Skill je uložený postup</h2>
+<p class="lede">Postup sepíšete jednou a uložíte. Claude ho použije, když dostane takovou úlohu.</p>
 <div class="frag" data-frag="1"><p class="lede">Z povedeného chatu si skill necháte vyrobit tlačítkem Create skill. Na workshopu si ho každý vytvoří.</p></div>
 </section>
 <section id="s23" class="slide bg-a" data-fragments="1">
@@ -291,9 +291,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede">V bloku 1 ho použijete sami.</p></div>
 </section>
 <section id="s24" class="slide bg-a" data-fragments="1">
-<span class="kicker">Téma 5, Skilly</span><h2>Brand skill: váš hlavičkový papír</h2>
+<span class="kicker">Téma 5, Skilly</span><h2>Brand skill pro vaše výstupy</h2>
 <ul class="body-list"><li>barvy a písmo</li><li>tón</li><li>patička</li><li>povinný disclaimer</li></ul>
-<p class="lede">Na jednom místě, místo opakování v každém zadání.</p>
+<p class="lede">Všechno je uložené na jednom místě a do zadání to už znovu nepíšete.</p>
 <div class="frag" data-frag="1"><p class="lede">S kolegou sdílíte skill jako soubor ZIP. Sdílení odkazem jde jen na tarifu Team a Enterprise.</p></div>
 </section>
 <section id="s25" class="slide bg-a" data-fragments="1">
@@ -323,7 +323,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s30" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 7, Osobní údaje a odpovědnost</span><h2>Co do Claude nepatří</h2>
-<p class="lede"><span class="accent">Co vložíte do Claude, je u poskytovatele. Žádný skill ani instrukce v Claude vložení nezastaví, anonymizace patří před vložení.</span></p>
+<p class="lede"><span class="accent">Text, který do Claude vložíte, už je u poskytovatele a skill ani instrukce to nevrátí. Údaje klienta proto anonymizujte ještě před vložením.</span></p>
 <div class="frag" data-frag="1"><ul class="body-list"><li>jméno</li><li>rodné číslo</li><li>adresa</li><li>číslo smlouvy</li><li>zdravotní údaje</li><li>cokoli, podle čeho jde klienta poznat</li></ul></div>
 </section>
 <section id="s31" class="slide bg-a" data-fragments="1">
@@ -334,23 +334,23 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <span class="kicker">Téma 7, Osobní údaje a odpovědnost</span><h2>Nastavení soukromí účtu</h2>
 <p class="lede"><code>claude.ai/settings/data-privacy-controls</code></p>
 <ul class="body-list"><li>Individuální tarif: vypněte použití chatů ke zlepšení modelů.</li><li>Tarif Team a Enterprise: řídí správce účtu.</li></ul>
-<div class="frag" data-frag="1"><p class="lede">Když přepínač nenajdete, nevadí, zapneme ho společně na začátku workshopu.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Když přepínač nenajdete, nevadí, nastavíme ho společně na začátku workshopu.</p></div>
 </section>
 <section id="s33" class="slide bg-a" data-fragments="0">
-<span class="kicker">Téma 7, Osobní údaje a odpovědnost</span><h2>Údaj, který by vás nenapadl</h2>
-<p class="lede">Napište do chatu jeden údaj ve smlouvě, podle kterého jde klienta poznat a který by vás nenapadl.</p>
+<span class="kicker">Téma 7, Osobní údaje a odpovědnost</span><h2>Údaj ve smlouvě, který se snadno přehlédne</h2>
+<p class="lede">Napište do chatu jeden údaj ve smlouvě, podle kterého jde klienta poznat a který se snadno přehlédne.</p>
 </section>
 <section id="s34" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 7, Osobní údaje a odpovědnost</span><h2>Výstup je podklad</h2>
-<p class="lede">Výstup od Clauda je podklad. Podepisujete ho vy.</p>
+<p class="lede">Výstup od Clauda je podklad a podepisujete ho vy.</p>
 <div class="frag" data-frag="1"><ul class="body-list"><li>U každého doporučení výhody i nevýhody.</li><li>Povinné disclaimery.</li><li>Závazný výklad pro BC dává compliance BC. Školení upozorňuje na rizika.</li></ul></div>
 </section>
 <section id="s35" class="slide bg-a" data-fragments="3">
-<span class="kicker">Téma 8, Připojení k systémům bezpečně</span><h2>Hlavní klíč nedáte nikomu</h2>
-<div class="cards c4"><div class="card red"><h3>Heslo k mailu</h3><p>Hlavní klíč od celé kanceláře.</p></div><div data-frag="1" class="frag card"><h3>Omezený token</h3><p>Klíč od jedné místnosti. Claude jde jen tam, kam ho pustíte.</p></div><div data-frag="2" class="frag card"><h3>Jen čtení</h3><p>Dívá se, nic nepřesune.</p></div><div data-frag="3" class="frag card"><h3>Jen koncepty</h3><p>Dopis napíše, odešlete ho vy.</p></div></div>
+<span class="kicker">Téma 8, Připojení k systémům bezpečně</span><h2>Heslo k mailu a bezpečnější přístupy</h2>
+<div class="cards c4"><div class="card red"><h3>Heslo k mailu</h3><p>Přístup ke všemu v účtu.</p></div><div data-frag="1" class="frag card"><h3>Omezený token</h3><p>Claude má přístup jen tam, kam ho pustíte.</p></div><div data-frag="2" class="frag card"><h3>Jen čtení</h3><p>Claude se dívá a nic nepřesune.</p></div><div data-frag="3" class="frag card"><h3>Jen koncepty</h3><p>Claude dopis napíše, odešlete ho vy.</p></div></div>
 </section>
 <section id="s36" class="slide bg-a" data-fragments="2">
-<span class="kicker">Téma 8, Připojení k systémům bezpečně</span><h2>Kalendář a větší riziko</h2>
+<span class="kicker">Téma 8, Připojení k systémům bezpečně</span><h2>Kalendář a dokumenty klientů</h2>
 <p class="lede">Kalendář přes soukromou kopii: Claude pracuje s kopií kalendáře, do pracovního kalendáře si termín přehodíte sami.</p>
 <div class="frag" data-frag="1"><p class="lede">Větší riziko jsou dokumenty s osobními údaji klientů.</p></div>
 <div class="frag" data-frag="2"><p class="lede">Na workshopu se nic nepřipojuje.</p></div>
@@ -362,17 +362,17 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s38" class="slide bg-a" data-fragments="0">
 <span class="kicker">Téma 9, Kolečko k workshopu</span><h2>Minuta na každého</h2>
-<ul class="body-list"><li>Minuta na každého.</li><li>Bez údajů klienta. Stačí struktura, třeba „klient s bytem, který se neprodává“.</li><li>Nechcete mluvit? Napište do chatu, přečtu to.</li></ul>
+<ul class="body-list"><li>Minuta na každého.</li><li>Bez údajů klienta. Stačí struktura, třeba „klient s bytem, který se neprodává“.</li><li>Když nechcete mluvit, napište do chatu a přečtu to.</li></ul>
 </section>
 <section id="s39" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 9, Kolečko k workshopu</span><h2>Co bude dál</h2>
 <p class="lede">Co se dostane do workshopu, se rozhodne do druhého dne. Výsledek dostanete spolu s přípravou.</p>
-<div class="frag" data-frag="1"><p class="lede">Nestihli jste? Napište návrh Tomášovi do druhého dne.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Když jste to nestihli, napište návrh Tomášovi do druhého dne.</p></div>
 </section>
 <section id="s40" class="slide bg-a" data-fragments="1">
 <span class="kicker">Závěr</span><h2>Příprava před workshopem</h2>
 <ul class="body-list"><li>Aktualizujte aplikaci Claude. iPad potřebuje iPadOS 18 nebo novější.</li><li>V Settings, Capabilities zapněte „Code execution and file creation“. V novějším rozložení „Create and edit files“.</li><li>Stáhněte balíček z odkazu, který vám pošle Tomáš.</li><li>Založte projekty Investice, Pojištění a Zápisy.</li><li>V nastavení soukromí vypněte použití chatů ke zlepšení modelů, pokud máte individuální tarif.</li></ul>
-<div class="frag" data-frag="1"><p class="lede">Zabere asi 15 minut a je povinná. Bez přepínače nefungují bloky 1, 2, 3 a 5. Kdo ho nenajde, zapneme ho společně na začátku workshopu.</p></div>
+<div class="frag" data-frag="1"><p class="lede">Příprava zabere asi 15 minut a je povinná. Bez přepínače nefungují bloky 1, 2, 3 a 5. Když ho nenajdete, zapneme ho společně na začátku workshopu.</p></div>
 </section>
 <section id="s41" class="slide bg-a" data-fragments="1">
 <span class="kicker">Závěr</span><h2>Na workshop si přineste</h2>
@@ -380,8 +380,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede">Ráno před workshopem nedávejte Claudovi velkou práci. Workshop sám spotřebuje velkou část limitu.</p></div>
 </section>
 <section id="s42" class="slide bg-a title-slide" data-fragments="1">
-<span class="kicker">Konec části 1</span><h1>Na workshopu mu <em>podklady dáte</em></h1>
-<p class="lede">Bez podkladů Claude hádá. Hádá sebejistě. A ten sebejistý odhad pak podepisujete vy.</p>
+<span class="kicker">Konec části 1</span><h1>Na workshopu dáte Claudovi <em>podklady</em></h1>
+<p class="lede">Claude bez podkladů odhaduje a za doporučení klientovi odpovídáte vy.</p>
 <div class="frag" data-frag="1"><p class="lede">Otázky?</p></div>
 </section>
 </div>

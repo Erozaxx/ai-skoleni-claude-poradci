@@ -72,7 +72,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--linka);font-s
 <header>
 <span class="kicker">Tahák k workshopu</span>
 <h1>Umělá inteligence v praxi</h1>
-<p>Prompty ke všem pěti blokům workshopu, šablony tabulek a kontrolní body, co ověřit. Postupy použiješ i na běžnou práci s klienty.</p>
+<p>Prompty a šablony tabulek ke všem pěti blokům workshopu. U každého bloku je i seznam, co ve výstupu ověřit. Postupy použiješ i na běžnou práci s klienty.</p>
 <p>Tahák otevři v Safari. Náhled v aplikaci Soubory na to nestačí.</p>
 </header>
 
@@ -100,17 +100,8 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--linka);font-s
 
 <section id="nedavat">
 <h2>Co do AI nedávat</h2>
-<p class="hlavni">Co vložíš do Claude, je u poskytovatele. Žádný skill ani instrukce v Claude vložení nezastaví, anonymizace patří před vložení.</p>
-<p>Do Claude nepatří:</p>
-<ul>
-<li>jméno a příjmení klienta,</li>
-<li>rodné číslo,</li>
-<li>adresa,</li>
-<li>číslo smlouvy,</li>
-<li>zdravotní údaje,</li>
-<li>hesla a přístupové údaje k jakémukoli systému,</li>
-<li>cokoli dalšího, podle čeho jde klienta poznat.</li>
-</ul>
+<p class="hlavni">Text, který do Claude vložíš, už je u poskytovatele a skill ani instrukce to nevrátí. Údaje klienta proto anonymizuj ještě před vložením.</p>
+<p>Do Claude nevkládej jméno a příjmení klienta, rodné číslo, adresu, číslo smlouvy ani zdravotní údaje. Nepatří tam ani hesla a přístupové údaje k jakémukoli systému a nic dalšího, podle čeho jde klienta poznat.</p>
 <p>Schůzku s klientem nahrávej jen s jeho souhlasem. Když diktuješ, jména klientů ani rodná čísla nediktuj.</p>
 
 <h3>Jak anonymizovat dokument</h3>
@@ -125,14 +116,14 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--linka);font-s
 </ol>
 
 <h3>Za výstup odpovídáš ty</h3>
-<p>Co Claude napíše, je podklad. Než ho dáš klientovi, ověříš čísla a podmínky a podepisuješ ho ty. Disclaimery v taháku jsou vzorové. Závazné znění a výklad pravidel dává compliance BC.</p>
+<p>Výstup z Claude ber jako podklad. Než ho dáš klientovi, ověř čísla a podmínky. Disclaimery v taháku jsou vzorové, závazné znění a výklad pravidel dává compliance BC.</p>
 </section>
 
 <section id="nastaveni">
 <h2>Nastavení účtu</h2>
 <ol>
 <li>V Claude otevři Settings, Capabilities a zapni „Code execution and file creation“. V novějším rozložení se přepínač jmenuje „Create and edit files“. Bez něj Claude nevytvoří PDF, onepager ani skill.</li>
-<li>Vypni použití svých chatů ke zlepšení modelů. Otevři Settings, Privacy (<code>claude.ai/settings/data-privacy-controls</code>) a vypni přepínač o použití chatů ke zlepšení modelů. Platí to pro osobní účet. Na firemním nebo týmovém účtu platí jiné podmínky. Když přepínač nevidíš nebo nevíš, jaký účet máš, napiš Tomášovi, vedoucímu týmu.</li>
+<li>Otevři Settings, Privacy (<code>claude.ai/settings/data-privacy-controls</code>) a vypni přepínač, který povoluje použít tvoje chaty ke zlepšení modelů. Platí to pro osobní účet. Na firemním nebo týmovém účtu platí jiné podmínky. Když přepínač nevidíš nebo nevíš, jaký účet máš, napiš Tomášovi, vedoucímu týmu.</li>
 <li>Aplikaci Claude drž aktualizovanou. Na iPadu potřebuje iPadOS 18 nebo novější.</li>
 </ol>
 </section>
@@ -168,7 +159,7 @@ Nesmíš: [co Claude dělat nesmí, třeba vymýšlet čísla, která v podklade
 <li>Jednou nahraj skill <code>reserse-prodejni-ceny</code>: Customize › Skills › „+“ › „Upload a skill“ a vyber <code>b1_reserse-prodejni-ceny.zip</code>. ZIP nerozbaluj.</li>
 <li>V projektu Odhady otevři nový chat.</li>
 <li>Přilož export z oceňovacího nástroje, výstup z cenové mapy a inzeráty jako tabulku nebo snímky obrazovky. Na Macu soubory přetáhni do okna, na iPadu použij „+“ v poli zprávy.</li>
-<li>Ve cvičení export přilož, je smyšlený. U skutečného klienta export s jménem nebo přesnou adresou nepřikládej. Údaje o bytu a ceny z něj přepiš do zprávy, z adresy stačí čtvrť.</li>
+<li>Ve cvičení export přilož, je smyšlený. U skutečného klienta export se jménem nebo přesnou adresou nepřikládej. Údaje o bytu a ceny z něj přepiš do zprávy, z adresy stačí čtvrť.</li>
 <li>Vlož prompt a odešli. Ve cvičení v promptu nic neměň. U skutečného klienta přepiš řádky, které začínají „Klient prodává“, „Byt je“ a „Všechny plochy“.</li>
 <li>Zkontroluj čísla podle bodů níže. Když najdeš chybu, napiš Claude konkrétně, co je špatně, a nech tabulku přepočítat.</li>
 </ol>
@@ -401,9 +392,9 @@ Pojistitel neposkytne plnění z pojištění pracovní neschopnosti, vznikla-li
 <ol>
 <li>V projektu Zápisy otevři nový chat a vlož prompt.</li>
 <li>U skutečné schůzky přepiš ve třetím řádku promptu den a datum schůzky.</li>
-<li>Místo první hranaté závorky vlož poznámky, nebo je nadiktuj. Na Macu diktováním macOS, na iPadu mikrofonem na klávesnici. Mikrofon přímo v aplikaci Claude češtinu neumí.</li>
+<li>Místo první hranaté závorky vlož poznámky, nebo je nadiktuj. Na Macu diktováním macOS, na iPadu mikrofonem na klávesnici.</li>
 <li>Místo druhé hranaté závorky vlož svoje volná okna v kalendáři a odešli.</li>
-<li>Zápis zkopíruj do Poznámek. Stačí, když jsou úkoly a termíny v Poznámkách. Přepsat je ručně do Připomínek a Kalendáře je nepovinné.</li>
+<li>Zápis zkopíruj do Poznámek, úkoly a termíny tam stačí. Do Připomínek a Kalendáře je ručně přepisovat nemusíš.</li>
 </ol>
 <h3>Prompty</h3>
 <div class="prompt">
@@ -531,7 +522,7 @@ Mail neodesílej, zkopíruji si ho.</pre>
 </div>
 <p>Mail Claude neodesílá. Přečti si ho, zkopíruj a pošli sám.</p>
 <h3>Obsah na sítě, pro rychlejší</h3>
-<p>Založ projekt „Sítě“ a do jeho souborů nahraj <code>b5_publikovane_prispevky.txt</code>. Vyhledávání na webu musí být v Claude zapnuté. Na workshopu se nic nepřipojuje: Claude se na Instagram ani Facebook nepřihlásí, nic nepublikuje a na komentáře sám neodpovídá. Příspěvek i odpověď vkládáš sám. Jestli smí příspěvek použít logo nebo vizuál BC a jaká pravidla platí pro marketing poradce, určují pravidla BC.</p>
+<p>Založ projekt „Sítě“ a do jeho souborů nahraj <code>b5_publikovane_prispevky.txt</code>. Vyhledávání na webu musí být v Claude zapnuté. Na workshopu Claude k Instagramu ani Facebooku nepřipojuješ, příspěvek i odpověď na komentář vkládáš sám. Jestli smí příspěvek použít logo nebo vizuál BC a jaká pravidla platí pro marketing poradce, určují pravidla BC.</p>
 <div class="prompt">
 <div class="prompt-hlava"><span class="nazev">Novinky z trhu a náměty</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-7">Kopírovat</button></div>
 <pre id="p-b5-7">Použij můj styl. Najdi na webu zprávy z realitního trhu v Česku za posledních 7 dní: ceny bytů a domů, hypotéky a sazby, nájmy, pravidla ČNB.
@@ -581,7 +572,7 @@ Napiš 3 věci, které můžu u sebe zkusit. Čísla ber jen z obrázků, co na 
 Témata se nesmí opakovat s publikovanými příspěvky ani mezi sebou. Ke každému napiš datum, síť, téma a jednu hlavní větu ve stejné struktuře jako seznam.
 Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
 </div>
-<p>Claude má i oficiální konektor na Canvu. Na workshopu se nic nepřipojuje a pro každé připojení platí pravidla ze Zoomu: heslo AI nikdy nedáš, raději omezený přístup, jen čtení nebo jen koncepty.</p>
+<p>Claude má i oficiální konektor na Canvu. Na workshopu ho nepřipojujeme. Pro každé připojení, které si nastavíš později, platí pravidla ze Zoomu: heslo AI nikdy nedáváš a přístup omezíš, třeba jen na čtení nebo jen na koncepty.</p>
 <h3>Co AI umí dobře</h3>
 <p>Z pracovního listu „můj styl“ vyrobí skill s barvami, písmem, tónem, patičkou a disclaimerem. Použije ho na PDF, HTML onepager i text mailu a drží stejný vzhled. Po změně pravidla skill přepíše.</p>
 <h3>Kde AI chybuje</h3>
@@ -593,14 +584,14 @@ Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
 <li>Že se použila aktuální verze skillu.</li>
 <li>Čitelnost a kontrast PDF vytištěného i na mobilu.</li>
 <li>Že follow-up mail neobsahuje nic, co na schůzce nezaznělo.</li>
-<li>U obsahu na sítě datum a zdroj každé zprávy, ze které děláš námět, že se náměty neopakují se seznamem, disclaimer v příspěvku, komentář bez jména a že příspěvek i odpověď vkládáš sám. Reklama na úvěr a investice má svá pravidla, a čísla o úvěru do příspěvku proto nepatří bez kontroly podle pravidel BC.</li>
+<li>U obsahu na sítě datum a zdroj každé zprávy, ze které děláš námět, že se náměty neopakují se seznamem, disclaimer v příspěvku, komentář bez jména a že příspěvek i odpověď vkládáš sám. Reklama na úvěry a investice má vlastní pravidla, proto čísla o úvěru dávej do příspěvku jen po kontrole podle pravidel BC.</li>
 </ul>
 </section>
 
 <section id="skilly">
 <h2>Skilly a projekty</h2>
 <h3>Projekt</h3>
-<p>Jeden projekt je pro jeden typ práce: odhady, investice, pojištění, zápisy. Projekt má instrukce, které Claude čte v každém chatu projektu, a soubory, ke kterým se vrací.</p>
+<p>Projekt si založ pro každý typ práce zvlášť: odhady, investice, pojištění, zápisy. Projekt má instrukce, které Claude čte v každém chatu projektu, a soubory, ke kterým se vrací.</p>
 <ol>
 <li>Projekt založíš v Claude přes Projects a New project.</li>
 <li>Do instrukcí napiš, co má Claude v projektu dělat vždy, třeba „Čísla ber jen z příloh. Co v přílohách není, napiš jako chybějící údaj.“</li>
@@ -608,7 +599,7 @@ Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
 <li>Na každý úkol otevři v projektu nový chat a staré chaty průběžně maž.</li>
 </ol>
 <h3>Skill</h3>
-<p>Skill je postup, který fungoval, uložený tak, aby ho Claude příště použil sám. Hodí se na práci, kterou děláš opakovaně, a na vzhled všech výstupů pro klienta.</p>
+<p>Do skillu uložíš postup, který ti fungoval, a Claude ho příště použije sám. Hodí se na práci, kterou děláš opakovaně, a na vzhled všech výstupů pro klienta.</p>
 <ol>
 <li>Skill vytvoříš tlačítkem Customize › Skills › „+“ › „Create skill“, nebo si od Claude necháš vyrobit ZIP promptem z bloku 5.</li>
 <li>ZIP nahraješ přes Customize › Skills › „+“ › „Upload a skill“. Nerozbaluj ho. V jeho kořeni má být složka skillu se souborem <code>SKILL.md</code>.</li>
