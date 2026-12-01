@@ -120,6 +120,47 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .shot.qr{flex:0 0 auto}
 .shot.qr img{width:auto;height:38vh;image-rendering:pixelated}
 
+
+.tokeny,.veta-radek{--tok-f:min(4.4vh,2.7vw)}
+.tokeny{display:flex;flex-wrap:wrap;font-size:var(--tok-f);line-height:1.2;margin-top:3vh}
+.tok{display:inline-block;white-space:pre;font-size:var(--tok-f);font-weight:600;line-height:1.2;
+  padding:.28em .2em;border:2px solid;border-radius:.16em}
+.tok.tm{background:var(--tsp-dark);color:#ffffff;border-color:var(--tsp-teal)}
+.tok.sv{background:var(--tsp-light);color:var(--deep);border-color:var(--tsp-light)}
+[data-anim] .tok{opacity:0;transform:scale(.88);transition:opacity .16s ease, transform .16s ease}
+[data-anim] .tok.vid{opacity:1;transform:none}
+
+
+.veta-radek{display:flex;align-items:center;margin-top:3vh}
+.veta-radek .tokeny{flex:none;flex-wrap:nowrap;margin-top:0}
+.vetveni{flex:1;min-width:0;position:relative;padding-left:5vw}
+.fork{position:absolute;left:0;top:0;width:5vw;height:100%;overflow:visible}
+.vetev{fill:none;stroke:var(--tsp-teal);stroke-width:2.5;vector-effect:non-scaling-stroke;
+  transition:opacity .3s ease, stroke .3s ease}
+.fork{clip-path:inset(-4px 100% -4px -4px);transition:clip-path .55s ease}
+.vetveni.on .fork{clip-path:inset(-4px -4px -4px -4px)}
+.vars{display:flex;flex-direction:column}
+.var{padding:.8vh 0;display:grid;grid-template-columns:8.6em 4.6em 1fr;align-items:center;font-size:calc(var(--tok-f)*.85);
+  opacity:0;transition:opacity .3s ease calc(.25s + var(--i)*.08s)}
+.vetveni.on .var{opacity:1}
+.var .tok{font-size:1em;justify-self:start}
+.var .pct{font-weight:600;font-variant-numeric:tabular-nums;color:#ffffff;text-align:right;padding-right:.7em;white-space:nowrap}
+.var .pruh,.var .pokr{grid-column:3;grid-row:1}
+.pruh{height:.7em;background:rgba(255,255,255,.1);border-radius:.35em;overflow:hidden;transition:opacity .3s ease}
+.pruh i{display:block;height:100%;background:var(--tsp-teal);border-radius:.35em;transition:background .3s ease}
+.pokr{display:flex;flex-wrap:nowrap;font-size:1em}
+.pokr .tok{font-size:1em}
+
+.vetveni:has(.pokr.on) .var:not(.vybrana){opacity:.35;transition-delay:0s}
+.vetveni:has(.pokr.on) .vetev:not(.vybrana){opacity:.25}
+.vetveni:has(.pokr.on) .vetev.vybrana{stroke:var(--tsp-red);stroke-width:4}
+.vetveni:has(.pokr.on) .var.vybrana .pct{color:var(--tsp-red)}
+.vetveni:has(.pokr.on) .var.vybrana .tok{border-color:var(--tsp-red)}
+.vetveni:has(.pokr.on) .var.vybrana .pruh{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .frag,[data-anim] .tok,.fork,.vetev,.var,.pruh{transition:none!important}
+}
+
 .bar{
   position:fixed;bottom:0;left:0;right:0;height:5.4vh;
   display:flex;align-items:center;gap:1.4vw;padding:0 2vw;
@@ -149,6 +190,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   .card li{padding-left:4vw}
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   th,td{padding:1.2vh 3vw}
+  .tokeny,.veta-radek{--tok-f:5.4vw}
+  .veta-radek{flex-direction:column;align-items:flex-start;gap:2vh}
+  .veta-radek .tokeny{flex-wrap:wrap}
+  .vetveni{width:100%;padding-left:6vw}
+  .fork{width:6vw}
+  .var{grid-template-columns:6.4em 3.4em minmax(0,1fr)}
+  .pokr{flex-wrap:wrap}
   .bar{height:auto;padding:1.2vh 4vw;flex-wrap:wrap;gap:1vh 3vw}
   .bar button{font-size:1.8vh;padding:.8vh 3vw}
 }
@@ -175,6 +223,27 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   .shot figure{max-height:120mm;border-color:#ccc}
   .shot img{max-height:120mm}
   .shot.qr img{height:60mm}
+  .tokeny,.veta-radek{--tok-f:7mm}
+  .tokeny{margin-top:5mm}
+  .veta-radek{flex-direction:row;align-items:center;margin-top:5mm;gap:0}
+  .veta-radek .tokeny{flex:none;flex-wrap:nowrap;margin-top:0}
+  .vetveni{flex:1;min-width:0;padding-left:14mm}
+  .fork{width:14mm;clip-path:none!important}
+  .var{padding:1.2mm 0;grid-template-columns:8.6em 4.6em 1fr}
+  .tok.tm{background:var(--tsp-dark);color:#ffffff;border-color:var(--tsp-dark)}
+  .tok.sv{background:#e3e8ed;color:var(--tsp-dark);border-color:#9aa6b2}
+  [data-anim] .tok{opacity:1!important;transform:none!important}
+  .var{opacity:1!important}
+  .var:not(.vybrana){opacity:.4!important}
+  .var .pct{color:var(--tsp-dark)}
+  .var.vybrana .pct{color:var(--tsp-red)}
+  .var.vybrana .tok{border-color:var(--tsp-red)}
+  .var.vybrana .pruh{opacity:0}
+  .pruh{background:#e1e6eb}
+  .pruh i{background:var(--tsp-blue)}
+  .vetev{stroke:var(--tsp-blue)}
+  .vetev:not(.vybrana){opacity:.3}
+  .vetev.vybrana{stroke:var(--tsp-red);stroke-width:4}
 }
 </style>
 </head>
@@ -191,7 +260,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s3" class="slide bg-a" data-fragments="0">
 <span class="kicker">Úvod</span><h2>Anketa</h2>
-<ul class="body-list"><li>Na čem budete pracovat na workshopu: Mac, iPad, nebo jen iPhone?</li><li>Jak často už Claude používáte?</li></ul>
+<ul class="body-list"><li>Na čem budete pracovat na workshopu: Mac, iPad, nebo jen iPhone?</li></ul>
 </section>
 <section id="s4" class="slide bg-a" data-fragments="2">
 <span class="kicker">Úvod</span><h2>Návrh workshopu</h2>
@@ -199,11 +268,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede">Na konci Zoomu je kolečko. Můžete navrhnout jinou úlohu ze své práce.</p></div>
 <div class="frag" data-frag="2"><p class="lede"><span class="accent">Jaký úkol vám bere nejvíc času?</span></p></div>
 </section>
-<section id="s5" class="slide bg-a" data-fragments="2">
+<section id="s5" class="slide bg-a" data-fragments="4">
 <span class="kicker">Téma 1, Jak model pracuje</span><h2>Claude předpovídá další slovo</h2>
-<p class="lede">Claude odhaduje slovo po slově, co má následovat.</p>
-<div class="frag" data-frag="1"><p class="lede">„Doporučená prodejní cena bytu 3+1 v Plzni je…“</p></div>
-<div class="frag" data-frag="2"><p class="lede"><span class="accent">Doplní číslo, které zní věrohodně.</span></p></div>
+<p class="lede">Claude skládá odpověď po kouscích slov, kterým se říká tokeny. Každý další kousek vybírá podle toho, co v textech obvykle následuje.</p>
+<div class="veta-radek"><div class="tokeny frag" data-frag="1" data-anim="tok"><span class="tok tm">Koč</span><span class="tok sv">ka</span><span class="tok tm"> sed</span><span class="tok sv">í</span><span class="tok tm"> na</span><span class="tok sv"> sto</span><span class="tok tm">le</span><span class="tok sv"> a</span></div><div class="vetveni frag" data-frag="2"><svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="vetev" pathLength="1" d="M0 50 C45 50 55 10.0 100 10.0"/><path class="vetev vybrana" pathLength="1" d="M0 50 C45 50 55 30.0 100 30.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 50.0 100 50.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 70.0 100 70.0"/><path class="vetev" pathLength="1" d="M0 50 C45 50 55 90.0 100 90.0"/></svg><div class="vars"><div class="var" style="--i:0"><span class="tok tm"> spí</span><span class="pct">38 %</span><span class="pruh"><i style="width:38%"></i></span></div><div class="var vybrana" style="--i:1"><span class="tok tm"> dívá</span><span class="pct">27 %</span><span class="pruh"><i style="width:27%"></i></span><span class="pokr" data-frag="3" data-anim="tok"><span class="tok sv"> se</span><span class="tok tm"> z</span><span class="tok sv"> ok</span><span class="tok tm">na</span><span class="tok sv">.</span></span></div><div class="var" style="--i:2"><span class="tok tm"> mňouká</span><span class="pct">14 %</span><span class="pruh"><i style="width:14%"></i></span></div><div class="var" style="--i:3"><span class="tok tm"> čeká</span><span class="pct">9 %</span><span class="pruh"><i style="width:9%"></i></span></div><div class="var" style="--i:4"><span class="tok tm"> něco jiného</span><span class="pct">12 %</span><span class="pruh"><i style="width:12%"></i></span></div></div></div></div>
+<div class="frag" data-frag="2"><p class="lede">Procenta jsou vymyšlená pro ukázku.</p></div>
+<div class="frag" data-frag="4"><p class="lede">„Doporučená prodejní cena bytu 3+1 v Plzni je…“ <span class="accent">Doplní číslo, které zní věrohodně.</span></p></div>
 </section>
 <section id="s6" class="slide bg-a" data-fragments="1">
 <span class="kicker">Téma 1, Jak model pracuje</span><h2>Ukázka: stejná otázka dvakrát</h2>
@@ -418,10 +488,35 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     var n = parseInt(s.getAttribute('data-fragments') || '0', 10);
     return isNaN(n) || n < 0 ? 0 : n;
   }
-  function render(){
+  var klidny = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var KROK_TOKENU = 400;
+  function tokeny(el){ return Array.prototype.slice.call(el.querySelectorAll('.tok')); }
+  function zastav(el){
+    (el._casovace || []).forEach(clearTimeout);
+    el._casovace = [];
+  }
+  function schovej(el){
+    zastav(el);
+    tokeny(el).forEach(function(t){ t.classList.remove('vid'); });
+  }
+  function ukaz(el, animovat){
+    zastav(el);
+    var t = tokeny(el);
+    if(!animovat || klidny){ t.forEach(function(x){ x.classList.add('vid'); }); return; }
+    t.forEach(function(x){ x.classList.remove('vid'); });
+    t.forEach(function(x, k){
+      el._casovace.push(setTimeout(function(){ x.classList.add('vid'); }, 120 + k * KROK_TOKENU));
+    });
+  }
+  function render(krok){
     slides.forEach(function(s, k){ s.classList.toggle('on', k === i); });
     Array.prototype.forEach.call(slides[i].querySelectorAll('[data-frag]'), function(el){
-      el.classList.toggle('on', parseInt(el.getAttribute('data-frag'), 10) <= frag);
+      var ma = parseInt(el.getAttribute('data-frag'), 10) <= frag, bylo = el.classList.contains('on');
+      el.classList.toggle('on', ma);
+      if(el.hasAttribute('data-anim')){
+        if(!ma) schovej(el);
+        else if(!bylo || !el._casovace) ukaz(el, krok === true && !bylo);
+      }
     });
     document.getElementById('cur').textContent = i + 1;
     var t = fragTotal(slides[i]);
@@ -436,7 +531,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   }
   function go(d){
     if(d > 0){
-      if(frag < fragTotal(slides[i])){ frag++; render(); }
+      if(frag < fragTotal(slides[i])){ frag++; render(true); }
       else if(i < slides.length - 1){ goTo(i + 1, 0); }
     } else {
       if(frag > 0){ frag--; render(); }
@@ -473,7 +568,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       Array.prototype.forEach.call(s.querySelectorAll('[data-frag]'), function(el){ el.classList.add('on'); });
     });
   });
-  window.addEventListener('afterprint', render);
+  window.addEventListener('afterprint', function(){ render(); });
 
   var start = parseInt(location.hash.slice(1), 10) - 1;
   goTo(isNaN(start) ? 0 : start, 0);
