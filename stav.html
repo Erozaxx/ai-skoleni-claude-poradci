@@ -31,6 +31,8 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
 .hotovo{background:var(--zelena)}
 .pomoc{background:var(--cervena)}
 .pracuju{background:var(--bila);color:var(--tmava);border-color:var(--linka)}
+.ruka{background:var(--tyrkys-text)}
+.ruka.nahore{background:var(--bila);color:var(--tyrkys-text);border-color:var(--tyrkys-text)}
 .hlavni.zvoleno{box-shadow:0 0 0 4px var(--tmava) inset}
 .vedlejsi{background:none;border:none;color:var(--modra);text-decoration:underline;padding:4px 0;font-size:15px}
 .stav{border-radius:12px;padding:16px;margin:0 0 18px;background:var(--svetla);font-size:19px}
@@ -45,6 +47,9 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
 .pocet b{display:block;font-size:40px;line-height:1.1}
 .pocet.p-pomoc{background:var(--cervena-svetla)}
 .pocet.p-hotovo{background:var(--zelena-svetla)}
+.pocet.p-ruka{background:#DDF3F2}
+.hlasovani{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:0 0 18px}
+.hlasovani .pocet{min-width:160px}
 .mrizka{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .karta{border-radius:10px;padding:10px 12px;background:var(--svetla);border-left:6px solid #B9C4C8;overflow-wrap:anywhere}
 .karta b{display:block;font-size:18px}
@@ -52,7 +57,7 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
 .karta.s-pomoc{background:var(--cervena-svetla);border-left-color:var(--cervena)}
 .karta.s-hotovo{background:var(--zelena-svetla);border-left-color:var(--zelena)}
 .ovladani{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
-.ovladani button{padding:12px 16px;font-weight:600;background:var(--modra);color:var(--bila)}
+.ovladani button,.hlasovani button{padding:12px 16px;font-weight:600;background:var(--modra);color:var(--bila)}
 .ovladani .opatrne{background:var(--bila);color:var(--cervena);border-color:var(--cervena)}
 .zpetna{list-style:none;padding:0;margin:0}
 .zpetna li{background:var(--svetla);border-radius:10px;padding:10px 12px;margin:0 0 8px;overflow-wrap:anywhere}
@@ -85,6 +90,12 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     <button class="hlavni pracuju" data-s="pracuje" type="button">Ještě pracuju</button>
     <p class="poznamka">Než klikneš na pomoc, zeptej se dvě minuty souseda vlevo a vpravo.</p>
 
+    <h2>Hlasování rukou</h2>
+    <p class="poznamka">Když se lektor zeptá „kdo z vás…“, zvedni tady ruku. Počet vidí všichni, jména ne.</p>
+    <p class="zprava skryte" id="ruce-dolu">Lektor dal všem ruce dolů.</p>
+    <button class="hlavni ruka" id="ruka" type="button">✋ Zvednout ruku</button>
+    <div class="pocet p-ruka"><b id="n-ruce-u">0</b>zvednuté ruce</div>
+
     <h2>Zpětná vazba na konci</h2>
     <form id="formular-zv">
       <label for="zv-nej">Co bylo nejlepší</label>
@@ -106,6 +117,10 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     <div class="pocet p-pomoc"><b id="n-pomoc">0</b>pomoc</div>
     <div class="pocet"><b id="n-pracuje">0</b>pracuje</div>
     <div class="pocet p-hotovo"><b id="n-hotovo">0</b>hotovo</div>
+  </div>
+  <div class="hlasovani">
+    <div class="pocet p-ruka"><b id="n-ruce">0</b>zvednuté ruce</div>
+    <button type="button" id="ruce-dolu-l">Dát všem ruce dolů</button>
   </div>
   <div class="mrizka" id="mrizka"></div>
   <p class="poznamka" id="prazdno">Zatím se nikdo nepřipojil.</p>
@@ -245,13 +260,16 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     document.getElementById("lektor").classList.remove("skryte");
     document.title = "Přehled stavu účastníků";
     document.getElementById("odkaz-ucastnik").textContent = location.origin + location.pathname;
-    var lidi = {}, zv = {}, kolo = 0;
+    var lidi = {}, zv = {}, kolo = 0, ruce = {}, rkolo = 0;
+    var ruceNahore = function () { return Object.keys(ruce).filter(function (id) { return ruce[id] >= rkolo; }); };
 
     var vykresli = function () {
       var poradi = { pomoc: 0, pracuje: 1, hotovo: 2 }, pocty = { pomoc: 0, pracuje: 0, hotovo: 0 }, ted = Date.now();
+      var nahore = ruceNahore();
+      document.getElementById("n-ruce").textContent = nahore.length;
       var seznam = Object.keys(lidi).map(function (id) {
         var z = lidi[id], s = z.k >= kolo && STAVY[z.s] ? z.s : "pracuje";
-        return { n: z.n, s: s, t: z.t };
+        return { n: z.n, s: s, t: z.t, r: nahore.indexOf(id) >= 0 };
       });
       seznam.sort(function (a, b) { return poradi[a.s] - poradi[b.s] || (a.s === "pomoc" ? a.t - b.t : a.n.localeCompare(b.n, "cs")); });
       var m = document.getElementById("mrizka");
@@ -260,7 +278,7 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
         pocty[z.s]++;
         var k = document.createElement("div"), b = document.createElement("b"), sp = document.createElement("span");
         k.className = "karta s-" + z.s;
-        b.textContent = z.n;
+        b.textContent = (z.r ? "✋ " : "") + z.n;
         var min = Math.max(0, Math.round((ted - z.t) / 60000));
         sp.textContent = (z.s === "pracuje" ? "pracuje" : STAVY[z.s].toLowerCase()) + (z.s !== "pracuje" ? ", před " + min + " min" : "");
         k.appendChild(b); k.appendChild(sp); m.appendChild(k);
@@ -280,12 +298,16 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
       document.getElementById("zv-prazdno").classList.toggle("skryte", Object.keys(zv).length > 0);
     };
 
-    spust([KANAL + "/kolo", KANAL + "/u/+", KANAL + "/zv/+"], function (tema, data) {
-      if (!data) return; // prázdné zprávy jsou mazání, ta si lektor dělá sám
+    spust([KANAL + "/kolo", KANAL + "/u/+", KANAL + "/zv/+", KANAL + "/rkolo", KANAL + "/r/+"], function (tema, data) {
+      var cast = tema.slice(KANAL.length + 1).split("/");
+      // ruku dává dolů účastník sám prázdnou zprávou, ostatní mazání dělá jen lektor
+      if (cast[0] === "r" && cast[1] && !data) { delete ruce[cast[1]]; vykresli(); return; }
+      if (!data) return;
       var v = nactiJson(data);
       if (!v) return;
-      var cast = tema.slice(KANAL.length + 1).split("/");
       if (cast[0] === "kolo") { kolo = Math.max(kolo, cislo(v.k)); }
+      else if (cast[0] === "rkolo") { rkolo = Math.max(rkolo, cislo(v.k)); }
+      else if (cast[0] === "r" && cast[1]) { ruce[cast[1]] = cislo(v.k); }
       else if (cast[0] === "u" && cast[1]) {
         var n = text(v.n, 30).trim();
         if (!n) return;
@@ -301,8 +323,21 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     vykresli();
 
     var smaz = function (co) {
-      Object.keys(co === "zv" ? zv : lidi).forEach(function (id) { posliVsude(KANAL + "/" + co + "/" + id, "", true); });
+      Object.keys({ u: lidi, zv: zv, r: ruce }[co]).forEach(function (id) { posliVsude(KANAL + "/" + co + "/" + id, "", true); });
     };
+    var stahniRuce = function () {
+      var nejvyssi = rkolo;
+      Object.keys(ruce).forEach(function (id) { nejvyssi = Math.max(nejvyssi, ruce[id]); });
+      smaz("r");
+      ruce = {};
+      rkolo = nejvyssi + 1;
+      return posliVsude(KANAL + "/rkolo", JSON.stringify({ k: rkolo }), true);
+    };
+    // jen ruce, stavy Hotovo a pomoc zůstanou
+    document.getElementById("ruce-dolu-l").addEventListener("click", function () {
+      if (!stahniRuce()) alert("Nejsem připojený, zkus to za chvíli znovu.");
+      vykresli();
+    });
     document.getElementById("dalsi-ukol").addEventListener("click", function () {
       var nejvyssi = kolo;
       Object.keys(lidi).forEach(function (id) { nejvyssi = Math.max(nejvyssi, lidi[id].k); });
@@ -325,6 +360,7 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
       if (!confirm("Smazat jména, stavy i zpětnou vazbu ze serveru? Zpětnou vazbu si předtím stáhni.")) return;
       var nejvyssi = kolo;
       Object.keys(lidi).forEach(function (id) { nejvyssi = Math.max(nejvyssi, lidi[id].k); });
+      stahniRuce();
       smaz("u"); smaz("zv");
       lidi = {}; zv = {};
       kolo = nejvyssi + 1;
@@ -341,7 +377,23 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
   if (!ja.id) ja.id = nahodne(16);
   if (!STAVY[ja.s]) ja.s = "pracuje";
   ja.k = cislo(ja.k);
+  ja.r = ja.r === true; ja.rk = cislo(ja.rk); ja.rkolo = cislo(ja.rkolo);
+  var ruce = {};
   var uloz = function () { try { localStorage.setItem(KLIC, JSON.stringify(ja)); } catch (e) {} };
+  var rukaZprava = function () { return ja.r ? JSON.stringify({ k: ja.rk, t: Date.now() }) : ""; };
+  var ukazRuce = function () {
+    var n = Object.keys(ruce).filter(function (id) { return ruce[id] >= ja.rkolo; }).length;
+    document.getElementById("n-ruce-u").textContent = n;
+    var b = document.getElementById("ruka");
+    b.textContent = ja.r ? "Dát ruku dolů" : "✋ Zvednout ruku";
+    b.classList.toggle("nahore", ja.r);
+  };
+  var dejRukuDolu = function () {
+    if (!ja.r) return false;
+    ja.r = false; delete ruce[ja.id];
+    posliVsude(KANAL + "/r/" + ja.id, "", true);
+    return true;
+  };
   var formular = document.getElementById("formular-jmeno"), tlacitka = document.getElementById("tlacitka");
 
   var oznam = function () {
@@ -359,6 +411,7 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     Array.prototype.forEach.call(document.querySelectorAll(".hlavni[data-s]"), function (b) {
       b.classList.toggle("zvoleno", b.getAttribute("data-s") === ja.s);
     });
+    ukazRuce();
   };
 
   formular.addEventListener("submit", function (e) {
@@ -381,6 +434,14 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
       uloz(); ukaz(); oznam();
     });
   });
+  document.getElementById("ruka").addEventListener("click", function () {
+    document.getElementById("ruce-dolu").classList.add("skryte");
+    if (!dejRukuDolu()) {
+      ja.r = true; ja.rk = ja.rkolo; ruce[ja.id] = ja.rk;
+      posliVsude(KANAL + "/r/" + ja.id, rukaZprava(), true);
+    }
+    uloz(); ukazRuce();
+  });
   document.getElementById("formular-zv").addEventListener("submit", function (e) {
     e.preventDefault();
     var a = document.getElementById("zv-nej").value.trim().slice(0, 400), b = document.getElementById("zv-zmena").value.trim().slice(0, 400);
@@ -391,13 +452,30 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
     } else alert("Nejsem připojený, zkus to za chvíli znovu.");
   });
 
-  spust([KANAL + "/kolo"], function (tema, data) {
+  spust([KANAL + "/kolo", KANAL + "/rkolo", KANAL + "/r/+"], function (tema, data) {
+    var cast = tema.slice(KANAL.length + 1).split("/");
+    if (cast[0] === "r" && cast[1]) {
+      var r = nactiJson(data);
+      if (r) ruce[cast[1]] = cislo(r.k); else delete ruce[cast[1]];
+      ukazRuce();
+      return;
+    }
     var v = nactiJson(data);
-    if (!v || tema !== KANAL + "/kolo") return;
+    if (!v) return;
+    if (cast[0] === "rkolo") {
+      var rk = cislo(v.k);
+      if (rk <= ja.rkolo) return;
+      ja.rkolo = rk;
+      if (dejRukuDolu()) document.getElementById("ruce-dolu").classList.remove("skryte");
+      uloz(); ukazRuce();
+      return;
+    }
+    if (cast[0] !== "kolo") return;
     var k = cislo(v.k);
     if (k <= ja.k) return;
     ja.k = k;
     if (v.konec === true) {
+      dejRukuDolu();
       if (ja.jmeno) {
         posliVsude(KANAL + "/u/" + ja.id, "", true);
         ja.jmeno = ""; ja.s = "pracuje";
@@ -415,6 +493,8 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transpare
   }, document.getElementById("spojeni-u"));
   spojeni.forEach(function (s) { s.priPripojeni = function (sp) {
     if (ja.jmeno) sp.posli(KANAL + "/u/" + ja.id, JSON.stringify({ n: ja.jmeno, s: ja.s, k: ja.k, t: ja.t || Date.now() }), true);
+    // po výpadku srovná ruku na serveru, i když ji účastník mezitím dal dolů
+    if (ja.jmeno) sp.posli(KANAL + "/r/" + ja.id, rukaZprava(), true);
   }; });
   uloz(); ukaz();
 })();
