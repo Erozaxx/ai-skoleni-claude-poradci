@@ -36,6 +36,12 @@ input[type=color]{width:64px;height:48px;padding:0;border:2px solid var(--linka)
 .citelnost .ok{color:var(--zelena);font-weight:600}
 .citelnost .ne{color:var(--cervena);font-weight:600}
 .vyber{font-size:15px;color:var(--tyrkys-text);background:none;border:none;padding:4px 0;text-decoration:underline}
+.tip{position:relative;display:inline-block}
+.bublina{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:300px;max-width:78vw;background:var(--tmava);color:var(--bila);font-size:14px;font-weight:400;line-height:1.4;padding:10px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(32,49,58,.25)}
+.bublina::before{content:"";position:absolute;top:-6px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:var(--tmava)}
+.tip:hover .bublina,.tip:focus-within .bublina{display:block}
+#obrazek-blok{border-radius:12px;transition:box-shadow .3s}
+#obrazek-blok.zvyrazni{box-shadow:0 0 0 4px var(--tyrkys)}
 .platno-obal{border:2px dashed var(--linka);border-radius:12px;padding:10px;margin:10px 0 0;text-align:center}
 canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;display:block;margin:0 auto}
 .paleta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
@@ -66,13 +72,13 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
 <div class="sloupce">
 <div>
   <h2>Barvy</h2>
-  <p class="poznamka">Barvu vybereš kapátkem, nebo ji nabereš z obrázku svého materiálu: z loga, letáku, prezentace nebo fotky. Klikni na rámeček barvy, kterou chceš nastavit, a pak ťukni do obrázku.</p>
+  <p class="poznamka">Barvu vybereš čtverečkem s barvou, nebo ji nabereš z obrázku svého materiálu: níž nahraj logo, leták, prezentaci nebo fotku a ťukni do něj nebo na barvu v řádku pod ním. Do které barvy se nabírá, určíš odkazem „nabírat do téhle barvy“.</p>
 
   <div class="barva aktivni" id="b-hlavni" data-cil="hlavni">
     <div class="barva-hlava">
       <input type="color" id="hlavni-picker" aria-label="Hlavní barva">
       <b>Hlavní barva</b>
-      <button type="button" class="vyber" data-aktivuj="hlavni">nabírat do téhle barvy</button>
+      <span class="tip"><button type="button" class="vyber" data-aktivuj="hlavni" aria-describedby="tip-hlavni">nabírat do téhle barvy</button><span class="bublina" id="tip-hlavni" role="tooltip">Nejdřív níž v části Barva z obrázku nahraj obrázek, třeba logo, leták nebo screenshot. Pak ťukni do obrázku, nebo na jednu z barev v řádku pod ním, a barva se nastaví sem. Barvu můžeš vybrat i rovnou čtverečkem vlevo.</span></span>
     </div>
     <div class="barva-radek">
       <input type="text" id="hlavni-kod" maxlength="7" aria-label="Kód hlavní barvy" placeholder="kód barvy">
@@ -85,7 +91,7 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
     <div class="barva-hlava">
       <input type="color" id="doplnkova-picker" aria-label="Doplňková barva">
       <b>Doplňková barva</b>
-      <button type="button" class="vyber" data-aktivuj="doplnkova">nabírat do téhle barvy</button>
+      <span class="tip"><button type="button" class="vyber" data-aktivuj="doplnkova" aria-describedby="tip-doplnkova">nabírat do téhle barvy</button><span class="bublina" id="tip-doplnkova" role="tooltip">Nejdřív níž v části Barva z obrázku nahraj obrázek, třeba logo, leták nebo screenshot. Pak ťukni do obrázku, nebo na jednu z barev v řádku pod ním, a barva se nastaví sem. Barvu můžeš vybrat i rovnou čtverečkem vlevo.</span></span>
     </div>
     <div class="barva-radek">
       <input type="text" id="doplnkova-kod" maxlength="7" aria-label="Kód doplňkové barvy" placeholder="kód barvy">
@@ -94,6 +100,7 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
     <p class="citelnost" id="doplnkova-citelnost"></p>
   </div>
 
+  <div id="obrazek-blok">
   <label for="obrazek">Barva z obrázku</label>
   <input type="file" id="obrazek" accept="image/png,image/jpeg,image/heic,image/webp,image/gif">
   <p class="poznamka">Stačí screenshot nebo fotka. Obrázek se nikam nenahrává, zpracuje ho jen tvůj prohlížeč.</p>
@@ -101,6 +108,7 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
     <canvas id="platno"></canvas>
     <p class="poznamka" id="platno-pokyn">Ťukni do obrázku, barva se nastaví jako hlavní.</p>
     <div class="paleta" id="paleta" aria-label="Nejčastější barvy v obrázku"></div>
+  </div>
   </div>
   <div class="tlacitka"><button type="button" class="druhe skryte" id="kapatko">Vzít barvu z obrazovky</button></div>
 
@@ -261,7 +269,7 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
   function aktivuj(cil) {
     aktivni = cil;
     ["hlavni", "doplnkova"].forEach(function (c) { $("b-" + c).classList.toggle("aktivni", c === cil); });
-    $("platno-pokyn").textContent = "Ťukni do obrázku, barva se nastaví jako " + (cil === "hlavni" ? "hlavní." : "doplňková.");
+    $("platno-pokyn").textContent = "Ťukni do obrázku nebo na barvu v řádku pod ním, nastaví se jako " + (cil === "hlavni" ? "hlavní." : "doplňková.");
   }
   ["hlavni", "doplnkova"].forEach(function (cil) {
     $(cil + "-picker").addEventListener("input", function (e) { aktivuj(cil); nastavBarvu(cil, e.target.value); });
@@ -497,7 +505,14 @@ canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;dis
     location.reload();
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-aktivuj]"), function (b) {
-    b.addEventListener("click", function (e) { e.stopPropagation(); aktivuj(b.getAttribute("data-aktivuj")); });
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); aktivuj(b.getAttribute("data-aktivuj"));
+      // ukáže, kde se obrázek nahrává a kde se pak ťuká
+      var blok = $("obrazek-blok");
+      blok.scrollIntoView({ behavior: "smooth", block: "center" });
+      blok.classList.add("zvyrazni");
+      setTimeout(function () { blok.classList.remove("zvyrazni"); }, 1800);
+    });
   });
 
   // ---------- start ----------
