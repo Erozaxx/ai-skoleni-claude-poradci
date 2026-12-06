@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Můj styl: barvy, písmo a pracovní list</title>
+<style>
+:root{--tmava:#20313A;--modra:#00415C;--tyrkys:#00B0AB;--tyrkys-text:#00726E;--cervena:#E52A18;--svetla:#EEF4F4;--linka:#D1DFDF;--bila:#fff;
+--seda:#5D6B72;--zelena:#1E8A4C;--pismo:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bila);color:var(--tmava);font:17px/1.45 var(--pismo)}
+.obal{max-width:1080px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom));border-left:6px solid var(--cervena)}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:650}
+h2{font-size:21px;margin:30px 0 10px;font-weight:650;color:var(--modra);padding-top:10px;border-top:3px solid var(--tyrkys)}
+p{margin:0 0 10px}
+.poznamka{color:var(--seda);font-size:15px}
+.sloupce{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.nahled-obal{position:sticky;top:12px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--linka);border-radius:10px;color:var(--tmava);background:var(--bila)}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--tyrkys)}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:2px solid transparent;padding:10px 14px;background:var(--modra);color:var(--bila);-webkit-tap-highlight-color:transparent}
+button.druhe{background:var(--bila);color:var(--modra);border-color:var(--modra)}
+button.opatrne{background:var(--bila);color:var(--cervena);border-color:var(--cervena)}
+.tlacitka{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.barva{border:2px solid var(--linka);border-radius:12px;padding:12px;margin:0 0 12px}
+.barva.aktivni{border-color:var(--tyrkys);box-shadow:0 0 0 3px #DDF3F2}
+.barva-hlava{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.barva-hlava b{font-size:18px}
+input[type=color]{width:64px;height:48px;padding:0;border:2px solid var(--linka);border-radius:10px;background:none;cursor:pointer}
+.barva-radek{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;margin-top:10px}
+.citelnost{font-size:15px;margin:8px 0 0;color:var(--seda)}
+.citelnost .ok{color:var(--zelena);font-weight:600}
+.citelnost .ne{color:var(--cervena);font-weight:600}
+.vyber{font-size:15px;color:var(--tyrkys-text);background:none;border:none;padding:4px 0;text-decoration:underline}
+.platno-obal{border:2px dashed var(--linka);border-radius:12px;padding:10px;margin:10px 0 0;text-align:center}
+canvas{max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;display:block;margin:0 auto}
+.paleta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.paleta button{width:40px;height:40px;padding:0;border:2px solid var(--linka);border-radius:8px}
+.skryte{display:none!important}
+.list{border:1px solid var(--linka);border-radius:6px;box-shadow:0 2px 12px rgba(32,49,58,.12);background:#fff;overflow:hidden;color:#1d1d1d}
+.list-hlava{padding:18px 22px}
+.list-hlava h3{margin:0;font-size:24px;line-height:1.2;font-weight:700}
+.list-hlava p{margin:4px 0 0;font-size:14px;opacity:.9}
+.list-telo{padding:16px 22px 8px;font-size:15px;line-height:1.5}
+.list-telo h4{margin:0 0 6px;font-size:17px}
+.list-box{border-left:6px solid;padding:10px 12px;margin:12px 0;background:#F6F7F8}
+.list-box b{font-size:20px;display:block}
+.list-pata{border-top:3px solid;margin:10px 22px 0;padding:10px 0 16px;font-size:12px;line-height:1.4;color:#4a4a4a}
+.vystup{width:100%;min-height:330px;font:14px/1.45 "SF Mono",Menlo,"Courier New",monospace;background:var(--svetla)}
+.seznam{margin:0 0 12px;padding-left:22px}.seznam li{margin-bottom:6px}
+.zprava{background:var(--svetla);border-left:4px solid var(--tyrkys);padding:8px 12px;margin:10px 0 0;font-size:15px}
+@media (max-width:820px){.sloupce{grid-template-columns:minmax(0,1fr)}.nahled-obal{position:static}}
+@media (max-width:600px){.obal{border-left-width:4px;padding:16px 14px calc(32px + env(safe-area-inset-bottom))}h1{font-size:24px}.barva-radek{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="obal">
+<h1>Můj styl: barvy, písmo a pracovní list</h1>
+<p>Pomůcka k pracovnímu listu „můj styl“ z bloku 5. Vyber barvy a písmo, doplň zbytek listu a vpravo uvidíš, jak bude výstup pro klienta vypadat. Na konci list zkopíruješ, nebo ho stáhneš jako <code>b5_muj_styl.txt</code>.</p>
+<p class="poznamka">Nic se neodesílá. Co tu vyplníš, zůstává jen v tomhle prohlížeči, i po zavření stránky.</p>
+
+<div class="sloupce">
+<div>
+  <h2>Barvy</h2>
+  <p class="poznamka">Barvu vybereš kapátkem, nebo ji nabereš z obrázku svého materiálu: z loga, letáku, prezentace nebo fotky. Klikni na rámeček barvy, kterou chceš nastavit, a pak ťukni do obrázku.</p>
+
+  <div class="barva aktivni" id="b-hlavni" data-cil="hlavni">
+    <div class="barva-hlava">
+      <input type="color" id="hlavni-picker" aria-label="Hlavní barva">
+      <b>Hlavní barva</b>
+      <button type="button" class="vyber" data-aktivuj="hlavni">nabírat do téhle barvy</button>
+    </div>
+    <div class="barva-radek">
+      <input type="text" id="hlavni-kod" maxlength="7" aria-label="Kód hlavní barvy" placeholder="kód barvy">
+      <input type="text" id="hlavni-nazev" maxlength="40" aria-label="Název hlavní barvy" placeholder="název, třeba tmavě modrá (nepovinné)">
+    </div>
+    <p class="citelnost" id="hlavni-citelnost"></p>
+  </div>
+
+  <div class="barva" id="b-doplnkova" data-cil="doplnkova">
+    <div class="barva-hlava">
+      <input type="color" id="doplnkova-picker" aria-label="Doplňková barva">
+      <b>Doplňková barva</b>
+      <button type="button" class="vyber" data-aktivuj="doplnkova">nabírat do téhle barvy</button>
+    </div>
+    <div class="barva-radek">
+      <input type="text" id="doplnkova-kod" maxlength="7" aria-label="Kód doplňkové barvy" placeholder="kód barvy">
+      <input type="text" id="doplnkova-nazev" maxlength="40" aria-label="Název doplňkové barvy" placeholder="název, třeba zlatá (nepovinné)">
+    </div>
+    <p class="citelnost" id="doplnkova-citelnost"></p>
+  </div>
+
+  <label for="obrazek">Barva z obrázku</label>
+  <input type="file" id="obrazek" accept="image/png,image/jpeg,image/heic,image/webp,image/gif">
+  <p class="poznamka">Stačí screenshot nebo fotka. Obrázek se nikam nenahrává, zpracuje ho jen tvůj prohlížeč.</p>
+  <div class="platno-obal skryte" id="platno-obal">
+    <canvas id="platno"></canvas>
+    <p class="poznamka" id="platno-pokyn">Ťukni do obrázku, barva se nastaví jako hlavní.</p>
+    <div class="paleta" id="paleta" aria-label="Nejčastější barvy v obrázku"></div>
+  </div>
+  <div class="tlacitka"><button type="button" class="druhe skryte" id="kapatko">Vzít barvu z obrazovky</button></div>
+
+  <h2>Písmo</h2>
+  <label for="pismo-nadpisy">Písmo nadpisů</label>
+  <select id="pismo-nadpisy"></select>
+  <input type="text" id="pismo-nadpisy-jine" class="skryte" maxlength="40" placeholder="název písma" style="margin-top:8px">
+  <label for="pismo-text">Písmo textu</label>
+  <select id="pismo-text"></select>
+  <input type="text" id="pismo-text-jine" class="skryte" maxlength="40" placeholder="název písma" style="margin-top:8px">
+  <p class="poznamka">Písma v nabídce mají Macy i iPady. Jiné písmo napiš přesně tak, jak se jmenuje.</p>
+
+  <h2>Logo v SVG</h2>
+  <p>SVG je logo, které zůstane ostré v jakékoli velikosti, v patičce PDF i na onepageru. Claude ho umí do výstupu vložit, když mu soubor přiložíš.</p>
+  <p><b>Kde ho najít.</b> Nejjistější je zeptat se marketingu: logo ve vektoru mívají v brand manuálu nebo v sekci ke stažení, často i jako SVG. Na webu firmy hledej stránku „Pro média“, „Ke stažení“ nebo „Brand“. Na Macu můžeš zkusit klepnout na logo na webu pravým tlačítkem a zvolit Otevřít obrázek v novém panelu. Když adresa končí na <code>.svg</code>, ulož ho přes Soubor, Uložit jako.</p>
+  <p><b>Jak ho nechat udělat Claudem.</b> Claude zvládne jednoduché logo vyrobit nebo překreslit. Na oficiální logo firmy to nestačí, to chce originál od marketingu. Jestli smíš logo nebo vizuál BC použít, určují pravidla BC.</p>
+  <label for="logo-druh">Co potřebuješ</label>
+  <select id="logo-druh">
+    <option value="nove">Nové jednoduché logo, třeba z mého jména nebo iniciál</option>
+    <option value="prekreslit">Překreslit logo, které mám jen jako obrázek (PNG, JPG)</option>
+  </select>
+  <label for="logo-text">Text v logu (jméno, iniciály)</label>
+  <input type="text" id="logo-text" maxlength="60" placeholder="třeba Jana Ukázková, nebo JU">
+  <label for="logo-prompt">Prompt pro Claude</label>
+  <textarea id="logo-prompt" class="vystup" style="min-height:190px" readonly></textarea>
+  <div class="tlacitka"><button type="button" id="logo-kopirovat">Zkopírovat prompt</button></div>
+  <p class="poznamka">Prompt vlož do nového chatu, u překreslení přilož obrázek loga. Výsledné SVG si stáhni a otevři: když nesedí, napiš Claudovi, co změnit.</p>
+
+  <h2>Zbytek listu</h2>
+  <label for="p1">1. Jméno a role do patičky</label>
+  <input type="text" id="p1" maxlength="80">
+  <label for="p2">2. Kontakt do patičky (pracovní e-mail, telefon)</label>
+  <input type="text" id="p2" maxlength="120">
+  <label for="p7">7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů)</label>
+  <input type="text" id="p7" maxlength="160">
+  <label for="p8">8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání)</label>
+  <input type="text" id="p8" maxlength="160">
+  <label for="p9">9. Rozloučení v mailu</label>
+  <input type="text" id="p9" maxlength="80">
+  <label for="p10">10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové)</label>
+  <textarea id="p10" maxlength="1200"></textarea>
+  <label for="p11">11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji)</label>
+  <input type="text" id="p11" maxlength="200">
+  <label for="p12">12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem)</label>
+  <input type="text" id="p12" maxlength="200">
+</div>
+
+<div class="nahled-obal">
+  <h2>Náhled výstupu pro klienta</h2>
+  <div class="list" id="list">
+    <div class="list-hlava" id="n-hlava">
+      <h3 id="n-nadpis">Rozvaha investičního bytu</h3>
+      <p id="n-podnadpis">Podklad pro schůzku</p>
+    </div>
+    <div class="list-telo" id="n-telo">
+      <h4 id="n-mezititulek">Co z čísel vychází</h4>
+      <p id="n-text">Byt 2+kk v novostavbě. Při nájmu 18 500 Kč měsíčně a splátce 21 300 Kč dopláceli byste měsíčně 2 800 Kč. Předpoklady výpočtu jsou uvedené níže.</p>
+      <div class="list-box" id="n-box"><span>Měsíční doplatek</span><b>2 800 Kč</b></div>
+    </div>
+    <div class="list-pata" id="n-pata">
+      <div id="n-jmeno"></div>
+      <div id="n-kontakt"></div>
+      <div id="n-disclaimer" style="margin-top:6px"></div>
+    </div>
+  </div>
+  <p class="poznamka">Čísla v náhledu jsou smyšlená, jde jen o vzhled.</p>
+
+  <h2>Hotový pracovní list</h2>
+  <textarea class="vystup" id="vystup" readonly aria-label="Vyplněný pracovní list"></textarea>
+  <div class="tlacitka">
+    <button type="button" id="kopirovat">Zkopírovat list</button>
+    <button type="button" class="druhe" id="stahnout">Stáhnout b5_muj_styl.txt</button>
+    <button type="button" class="opatrne" id="vymazat">Vymazat vše</button>
+  </div>
+  <p class="zprava skryte" id="hlaska"></p>
+  <p class="poznamka" style="margin-top:12px">Na workshopu list vložíš při Create skill (blok 5). Jestli smíš v klientském výstupu použít logo nebo vizuál BC, určují pravidla BC.</p>
+</div>
+</div>
+
+<h2>Odhad jako ze vzoru, ve tvém stylu</h2>
+<p>Vzorový odhad tržní ceny domu, který se vám líbil, zvládneš s Claudem taky. Vzhled mu dají barvy, písmo a patička odsud, obsah a stavbu zadání níže. Na bytu si postup vyzkoušíš v bloku 1.</p>
+<p><b>Proč vzor funguje</b></p>
+<ul class="seznam">
+  <li>Na první straně jsou hlavní čísla v rámečcích: optimální cena, cenové pásmo, inzertní cena a spolehlivost odhadu.</li>
+  <li>U každého čísla je zdroj a datum. Nabídkové ceny z inzerce jsou oddělené od skutečně zaplacených.</li>
+  <li>Co se neví, je označené jako předpoklad. V příloze je seznam, co dodat od klienta, aby se odhad zpřesnil.</li>
+  <li>Srovnání s podobnými nemovitostmi je v tabulce i v grafu a každá úprava ceny je rozepsaná.</li>
+  <li>Doporučení je konkrétní: za kolik inzerovat, kdy cenu snížit a kdy začít prodávat.</li>
+  <li>Každá strana má patičku s nemovitostí a datem. Na konci je prohlášení, že nejde o znalecký posudek.</li>
+</ul>
+<label for="odhad-nemovitost">Nemovitost (typ, obec nebo čtvrť, plocha, pozemek, vybavení)</label>
+<input type="text" id="odhad-nemovitost" maxlength="300" placeholder="třeba rodinný dům 5+kk, Brno-Líšeň, 140 m², pozemek 600 m², garáž">
+<label for="odhad-prompt">Zadání pro Claude</label>
+<textarea id="odhad-prompt" class="vystup" style="min-height:420px" readonly></textarea>
+<div class="tlacitka"><button type="button" id="odhad-kopirovat">Zkopírovat zadání</button></div>
+<p class="poznamka">Vlož ho do nového chatu v projektu Odhady. Máš-li skill reserse-prodejni-ceny z bloku 1, Claude ho použije na rešerši nabídek. Jméno klienta do zadání nepiš. Dokument je podklad: čísla a zdroje zkontroluj, než ho dáš klientovi. Takhle velký dokument bere hodně limitu, nedělej ho ráno před workshopem.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var KLIC = "muj-styl-ai-skoleni";
+  var PISMA = ["Arial", "Helvetica Neue", "Avenir Next", "Futura", "Gill Sans", "Verdana", "Trebuchet MS",
+    "Georgia", "Times New Roman", "Palatino", "Baskerville", "Didot"];
+  var ZAHLAVI = [
+    "PRACOVNÍ LIST „MŮJ STYL“",
+    "Vyplň, jak mají vypadat a znít všechny tvoje výstupy pro klienta. Z listu pak vznikne tvůj brand skill.",
+    "Stačí krátce. Nevyplněné body Claude nedoplňuje. Do Claude pak vložíš celý vyplněný list.",
+    "Jak může vyplněný list vypadat, ukazuje b5_vzor_vyplneni.txt. Údaje fiktivní poradkyně ze vzoru do svého listu nepřepisuj.",
+    ""
+  ];
+  var BODY = [
+    "1. Jméno a role do patičky:",
+    "2. Kontakt do patičky (pracovní e-mail, telefon):",
+    "3. Hlavní barva (název nebo kód, třeba tmavě modrá #1F4E79):",
+    "4. Doplňková barva:",
+    "5. Písmo nadpisů:",
+    "6. Písmo textu:",
+    "7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů):",
+    "8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání):",
+    "9. Rozloučení v mailu:",
+    "10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové):",
+    "11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji):",
+    "12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem):"
+  ];
+  var ZAPATI = ["", "Jestli smíš v klientském výstupu použít logo nebo vizuál BC, určují pravidla BC."];
+  var VYCHOZI = { hlavni: "#00415C", doplnkova: "#00B0AB" };
+
+  function $(id) { return document.getElementById(id); }
+  var stav;
+  try { stav = JSON.parse(localStorage.getItem(KLIC)) || {}; } catch (e) { stav = {}; }
+  if (typeof stav !== "object" || !stav) stav = {};
+  var aktivni = "hlavni";
+
+  // ---------- barvy ----------
+  function hex(s) {
+    s = String(s || "").trim().replace(/^#?/, "#").toUpperCase();
+    if (/^#[0-9A-F]{3}$/.test(s)) s = "#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    return /^#[0-9A-F]{6}$/.test(s) ? s : null;
+  }
+  function slozky(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function jas(h) {
+    var c = slozky(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function kontrast(a, b) { var x = jas(a), y = jas(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function cislo(k) { return k.toFixed(1).replace(".", ","); }
+  function pismoNa(h) { return kontrast(h, "#FFFFFF") >= kontrast(h, "#1D1D1D") ? "#FFFFFF" : "#1D1D1D"; }
+  function barva(cil) { return hex(stav[cil + "Kod"]) || VYCHOZI[cil]; }
+
+  function nastavBarvu(cil, h) {
+    h = hex(h);
+    if (!h) return;
+    stav[cil + "Kod"] = h;
+    $(cil + "-kod").value = h;
+    $(cil + "-picker").value = h.toLowerCase();
+    uloz(); prekresli();
+  }
+  function aktivuj(cil) {
+    aktivni = cil;
+    ["hlavni", "doplnkova"].forEach(function (c) { $("b-" + c).classList.toggle("aktivni", c === cil); });
+    $("platno-pokyn").textContent = "Ťukni do obrázku, barva se nastaví jako " + (cil === "hlavni" ? "hlavní." : "doplňková.");
+  }
+  ["hlavni", "doplnkova"].forEach(function (cil) {
+    $(cil + "-picker").addEventListener("input", function (e) { aktivuj(cil); nastavBarvu(cil, e.target.value); });
+    $(cil + "-kod").addEventListener("change", function (e) {
+      var h = hex(e.target.value);
+      if (h) nastavBarvu(cil, h); else e.target.value = stav[cil + "Kod"] || "";
+    });
+    $(cil + "-nazev").addEventListener("input", function (e) { stav[cil + "Nazev"] = e.target.value; uloz(); prekresli(); });
+    $("b-" + cil).addEventListener("click", function (e) { if (e.target.tagName !== "INPUT") aktivuj(cil); });
+    $(cil + "-kod").addEventListener("focus", function () { aktivuj(cil); });
+  });
+
+  // kapátko z obrazovky (Chrome a Edge na počítači)
+  if ("EyeDropper" in window) {
+    $("kapatko").classList.remove("skryte");
+    $("kapatko").addEventListener("click", function () {
+      new window.EyeDropper().open().then(function (r) { nastavBarvu(aktivni, r.sRGBHex); }).catch(function () {});
+    });
+  }
+
+  // barva z obrázku
+  var platno = $("platno"), ctx = platno.getContext("2d", { willReadFrequently: true });
+  $("obrazek").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var max = 1400, m = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      platno.width = Math.max(1, Math.round(img.naturalWidth * m));
+      platno.height = Math.max(1, Math.round(img.naturalHeight * m));
+      ctx.drawImage(img, 0, 0, platno.width, platno.height);
+      URL.revokeObjectURL(url);
+      $("platno-obal").classList.remove("skryte");
+      paleta();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); hlaska("Tenhle obrázek prohlížeč neotevře. Zkus screenshot nebo fotku ve formátu JPG či PNG."); };
+    img.src = url;
+  });
+  function naHex(r, g, b) { return "#" + [r, g, b].map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("").toUpperCase(); }
+  platno.addEventListener("click", function (e) {
+    var o = platno.getBoundingClientRect();
+    var x = Math.floor((e.clientX - o.left) * platno.width / o.width), y = Math.floor((e.clientY - o.top) * platno.height / o.height);
+    var x0 = Math.max(0, x - 1), y0 = Math.max(0, y - 1), w = Math.min(3, platno.width - x0), h = Math.min(3, platno.height - y0);
+    var d = ctx.getImageData(x0, y0, w, h).data, s = [0, 0, 0], n = 0;
+    for (var i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; n++; }
+    if (!n) return;
+    nastavBarvu(aktivni, naHex(Math.round(s[0] / n), Math.round(s[1] / n), Math.round(s[2] / n)));
+  });
+  // nejčastější výrazné barvy v obrázku, bez skoro bílé a skoro šedé
+  function paleta() {
+    var d = ctx.getImageData(0, 0, platno.width, platno.height).data, krok = Math.max(1, Math.floor(d.length / 4 / 40000)), koše = {};
+    for (var i = 0; i < d.length; i += 4 * krok) {
+      if (d[i + 3] < 128) continue;
+      var r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      if (mx > 235 && mn > 225) continue;
+      if (mx - mn < 18 && mx > 60) continue;
+      var k = (r >> 4) + "," + (g >> 4) + "," + (b >> 4);
+      var z = koše[k] || (koše[k] = { n: 0, r: 0, g: 0, b: 0 });
+      z.n++; z.r += r; z.g += g; z.b += b;
+    }
+    var p = $("paleta");
+    p.textContent = "";
+    Object.keys(koše).map(function (k) { return koše[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8).forEach(function (z) {
+      var h = naHex(Math.round(z.r / z.n), Math.round(z.g / z.n), Math.round(z.b / z.n)), t = document.createElement("button");
+      t.type = "button"; t.style.background = h; t.title = h; t.setAttribute("aria-label", "Použít barvu " + h);
+      t.addEventListener("click", function () { nastavBarvu(aktivni, h); });
+      p.appendChild(t);
+    });
+  }
+
+  // ---------- písmo ----------
+  function naplnPisma(id, vychozi) {
+    var s = $(id);
+    PISMA.forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; o.style.fontFamily = '"' + n + '"'; s.appendChild(o); });
+    var o = document.createElement("option"); o.value = ""; o.textContent = "Jiné…"; s.appendChild(o);
+    var ulozene = stav[id];
+    if (typeof ulozene !== "string") ulozene = vychozi;
+    if (PISMA.indexOf(ulozene) >= 0) s.value = ulozene; else { s.value = ""; $(id + "-jine").value = ulozene; $(id + "-jine").classList.remove("skryte"); }
+    s.addEventListener("change", function () {
+      var jine = s.value === "";
+      $(id + "-jine").classList.toggle("skryte", !jine);
+      stav[id] = jine ? $(id + "-jine").value : s.value;
+      if (jine) $(id + "-jine").focus();
+      uloz(); prekresli();
+    });
+    $(id + "-jine").addEventListener("input", function (e) { stav[id] = e.target.value; uloz(); prekresli(); });
+    if (typeof stav[id] !== "string") stav[id] = vychozi;
+  }
+  function rodina(n) { n = String(n || "").replace(/["\\;{}<>]/g, "").trim(); return n ? '"' + n + '", ' : ""; }
+
+  // ---------- zbytek listu ----------
+  var TEXTY = ["p1", "p2", "p7", "p8", "p9", "p10", "p11", "p12"];
+  TEXTY.forEach(function (id) {
+    var el = $(id);
+    if (typeof stav[id] === "string") el.value = stav[id];
+    el.addEventListener("input", function () { stav[id] = el.value; uloz(); prekresli(); });
+  });
+
+  // ---------- výstup ----------
+  function popisBarvy(cil) {
+    var kod = hex(stav[cil + "Kod"]), nazev = String(stav[cil + "Nazev"] || "").trim();
+    return [nazev, kod].filter(Boolean).join(" ");
+  }
+  function jednoradek(s) { return String(s || "").replace(/\s*\n\s*/g, " ").trim(); }
+  function list() {
+    var odpovedi = [stav.p1, stav.p2, popisBarvy("hlavni"), popisBarvy("doplnkova"), stav["pismo-nadpisy"], stav["pismo-text"],
+      stav.p7, stav.p8, stav.p9, stav.p10, stav.p11, stav.p12];
+    var r = ZAHLAVI.slice();
+    BODY.forEach(function (b, i) { var o = jednoradek(odpovedi[i]); r.push(o ? b + " " + o : b); });
+    return r.concat(ZAPATI).join("\n") + "\n";
+  }
+  function citelnost(cil) {
+    var h = barva(cil), bila = kontrast(h, "#FFFFFF"), tmava = kontrast(h, "#1D1D1D"), el = $(cil + "-citelnost");
+    el.textContent = "";
+    function kus(popis, k) {
+      var s = document.createElement("span");
+      s.className = k >= 4.5 ? "ok" : "ne";
+      s.textContent = k >= 4.5 ? "dobře čitelné" : (k >= 3 ? "čitelné jen ve velkém nadpisu" : "špatně čitelné");
+      el.appendChild(document.createTextNode(popis));
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(" (" + cislo(k) + " : 1)"));
+    }
+    kus("Bílé písmo na téhle barvě: ", bila);
+    el.appendChild(document.createElement("br"));
+    kus("Černé písmo na téhle barvě: ", tmava);
+    if (!hex(stav[cil + "Kod"])) el.appendChild(document.createTextNode(" Zatím je nastavená ukázková barva."));
+  }
+  function promptLoga() {
+    var hl = popisBarvy("hlavni") || "zatím nevybraná", dop = popisBarvy("doplnkova") || "zatím nevybraná";
+    var pismo = jednoradek(stav["pismo-nadpisy"]) || "Georgia", text = jednoradek(stav.logoText) || "[jméno nebo iniciály]";
+    if (stav.logoDruh === "prekreslit") {
+      return "Přiložený obrázek je moje logo. Překresli ho do vektorového SVG a dej mi ho jako soubor ke stažení.\n" +
+        "Drž tvary a rozložení co nejvěrněji, jen je zjednoduš na čisté plochy. Barvy: hlavní " + hl + ", doplňková " + dop + ".\n" +
+        "Text v logu převeď na křivky, ať nezávisí na písmu v počítači.\n" +
+        "Průhledné pozadí, bez stínů a přechodů.\n" +
+        "Až bude hotové, napiš, co se ti nepodařilo překreslit přesně.";
+    }
+    return "Vytvoř mi jednoduché logo jako soubor SVG ke stažení.\n" +
+      "Text v logu: " + text + ".\n" +
+      "Hlavní barva " + hl + ", doplňková " + dop + ", písmo " + pismo + ".\n" +
+      "Styl: střídmé a věcné, pro finančního poradce. Musí být čitelné i malé v patičce dokumentu.\n" +
+      "Průhledné pozadí, bez stínů a přechodů, poměr stran zhruba 3 : 1.\n" +
+      "Nejdřív mi ukaž tři varianty vedle sebe. SVG ke stažení dej až té, kterou vyberu.";
+  }
+  function promptOdhadu() {
+    var n = jednoradek(stav.odhadNemovitost) || "[typ, obec nebo čtvrť, plocha, pozemek, vybavení]";
+    var vzhled = [
+      popisBarvy("hlavni") && "hlavní barva " + popisBarvy("hlavni"),
+      popisBarvy("doplnkova") && "doplňková barva " + popisBarvy("doplnkova"),
+      jednoradek(stav["pismo-nadpisy"]) && "písmo nadpisů " + jednoradek(stav["pismo-nadpisy"]),
+      jednoradek(stav["pismo-text"]) && "písmo textu " + jednoradek(stav["pismo-text"])
+    ].filter(Boolean).join(", ");
+    var pata = [jednoradek(stav.p1), jednoradek(stav.p2)].filter(Boolean).join(", ");
+    return "Vytvoř analýzu tržní hodnoty nemovitosti jako PDF pro klienta.\n\n" +
+      "Nemovitost: " + n + ". Datum ocenění je dnešní den.\n\n" +
+      "Vzhled: podle mého skillu muj-styl, když ho mám. Jinak " + (vzhled || "střídmé barvy a dvě písma") + "." +
+      (pata ? " Do patičky každé strany dej: " + pata + "." : "") + "\n\n" +
+      "Postup:\n" +
+      "1. Na webu dohledej aspoň pět aktuálních nabídek podobných nemovitostí v okolí a data o cenách (ČSÚ, cenové mapy, realitní portály). U každého čísla uveď zdroj a datum. Nabídkové ceny drž odděleně od realizovaných.\n" +
+      "2. Nabídkové ceny přepočti na odhad realizované ceny a srovnání uprav podle lokality, stavu, velikosti a vybavení. Každou úpravu rozepiš v tabulce.\n" +
+      "3. Stanov optimální tržní cenu, cenové pásmo od rychlého prodeje po maximum, doporučenou inzertní cenu a spolehlivost odhadu A až C.\n\n" +
+      "Stavba dokumentu:\n" +
+      "- titulní strana s hlavními čísly v rámečcích (optimální cena, pásmo, inzertní cena, spolehlivost)\n" +
+      "- shrnutí na jednu stranu\n" +
+      "- identifikace nemovitosti, lokalita, technický stav, právní stav (u každého údaje zdroj)\n" +
+      "- trh a cenový vývoj\n" +
+      "- srovnávací analýza: tabulka srovnání a graf Kč/m² s oceňovanou nemovitostí\n" +
+      "- stanovení hodnoty a citlivost na stav a stáří\n" +
+      "- silné a slabé stránky, rizika a příležitosti\n" +
+      "- prodejní strategie s časovou osou a závěrečné doporučení\n" +
+      "- příloha: co potřebujeme od klienta, seznam předpokladů, rozpis úprav, zdroje\n\n" +
+      "Co nevíš, nevymýšlej. Označ to jako předpoklad (P) a dej do přílohy, co od klienta potřebujeme.\n" +
+      "Na konec dej prohlášení, že nejde o znalecký posudek podle zákona č. 254/2019 Sb. ani o ocenění podle zákona č. 151/1997 Sb." +
+      (jednoradek(stav.p10) ? "\nPod něj dej můj disclaimer: " + jednoradek(stav.p10) : "");
+  }
+  function prekresli() {
+    $("odhad-prompt").value = promptOdhadu();
+    $("logo-prompt").value = promptLoga();
+    var hl = barva("hlavni"), dop = barva("doplnkova");
+    var fN = rodina(stav["pismo-nadpisy"]) + "Georgia, serif", fT = rodina(stav["pismo-text"]) + "Arial, sans-serif";
+    $("n-hlava").style.background = hl;
+    $("n-hlava").style.color = pismoNa(hl);
+    $("n-nadpis").style.fontFamily = fN;
+    $("n-mezititulek").style.fontFamily = fN;
+    $("n-mezititulek").style.color = kontrast(hl, "#FFFFFF") >= 3 ? hl : "#1D1D1D";
+    $("n-telo").style.fontFamily = fT;
+    $("n-pata").style.fontFamily = fT;
+    $("n-box").style.borderLeftColor = dop;
+    $("n-pata").style.borderTopColor = dop;
+    $("n-jmeno").textContent = jednoradek(stav.p1) || "Jméno a role (bod 1)";
+    $("n-kontakt").textContent = jednoradek(stav.p2) || "Kontakt (bod 2)";
+    $("n-disclaimer").textContent = jednoradek(stav.p10) || "Disclaimer (bod 10)";
+    citelnost("hlavni"); citelnost("doplnkova");
+    $("vystup").value = list();
+  }
+  function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch (e) {} }
+  var casovac;
+  function hlaska(t) {
+    var el = $("hlaska");
+    el.textContent = t; el.classList.remove("skryte");
+    clearTimeout(casovac); casovac = setTimeout(function () { el.classList.add("skryte"); }, 6000);
+  }
+
+  function kopiruj(text, pole, hotovo) {
+    function zalozni() {
+      var v = $(pole); v.focus(); v.select(); v.setSelectionRange(0, text.length);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      hlaska(ok ? hotovo : "Kopírování nešlo. Text v poli je označený, zkopíruj ho ručně.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { hlaska(hotovo); }, zalozni);
+    } else zalozni();
+  }
+  $("kopirovat").addEventListener("click", function () { kopiruj(list(), "vystup", "List je zkopírovaný."); });
+  $("logo-kopirovat").addEventListener("click", function () { kopiruj(promptLoga(), "logo-prompt", "Prompt je zkopírovaný, vlož ho do nového chatu."); });
+  $("odhad-kopirovat").addEventListener("click", function () { kopiruj(promptOdhadu(), "odhad-prompt", "Zadání je zkopírované, vlož ho do nového chatu."); });
+  if (typeof stav.odhadNemovitost === "string") $("odhad-nemovitost").value = stav.odhadNemovitost;
+  $("odhad-nemovitost").addEventListener("input", function (e) { stav.odhadNemovitost = e.target.value; uloz(); prekresli(); });
+  if (stav.logoDruh === "prekreslit") $("logo-druh").value = "prekreslit";
+  if (typeof stav.logoText === "string") $("logo-text").value = stav.logoText;
+  $("logo-druh").addEventListener("change", function (e) { stav.logoDruh = e.target.value; uloz(); prekresli(); });
+  $("logo-text").addEventListener("input", function (e) { stav.logoText = e.target.value; uloz(); prekresli(); });
+  $("stahnout").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([list()], { type: "text/plain;charset=utf-8" }));
+    a.download = "b5_muj_styl.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+  });
+  $("vymazat").addEventListener("click", function () {
+    if (!confirm("Vymazat všechno, co jsi tu vyplnil?")) return;
+    try { localStorage.removeItem(KLIC); } catch (e) {}
+    location.reload();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-aktivuj]"), function (b) {
+    b.addEventListener("click", function (e) { e.stopPropagation(); aktivuj(b.getAttribute("data-aktivuj")); });
+  });
+
+  // ---------- start ----------
+  ["hlavni", "doplnkova"].forEach(function (cil) {
+    var h = hex(stav[cil + "Kod"]);
+    $(cil + "-kod").value = h || "";
+    $(cil + "-picker").value = (h || VYCHOZI[cil]).toLowerCase();
+    $(cil + "-nazev").value = typeof stav[cil + "Nazev"] === "string" ? stav[cil + "Nazev"] : "";
+  });
+  naplnPisma("pismo-nadpisy", "Georgia");
+  naplnPisma("pismo-text", "Arial");
+  aktivuj("hlavni");
+  prekresli();
+})();
+</script>
+</body>
+</html>
