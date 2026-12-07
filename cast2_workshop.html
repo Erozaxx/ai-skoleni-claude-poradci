@@ -262,7 +262,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 <section id="s3" class="slide bg-a" data-fragments="1">
 <span class="kicker">Úvod a nastavení</span><h2>Přepínač a soukromí</h2>
-<ul class="body-list"><li>Aktualizujte aplikaci Claude. iPad potřebuje iPadOS 18 nebo novější.</li><li>Settings, Capabilities: zapněte „Code execution and file creation“. V novějším rozložení „Create and edit files“.</li><li>Nastavení soukromí, <code>claude.ai/settings/data-privacy-controls</code>: na individuálním tarifu vypněte použití chatů ke zlepšení modelů. Team a Enterprise řídí správce.</li><li>Obojí hotovo: klikněte na Hotovo.</li></ul>
+<ul class="body-list"><li>Aktualizujte aplikaci Claude. iPad potřebuje iPadOS 18 nebo novější.</li><li>Settings, Capabilities: zapněte „Code execution and file creation“. V novějším rozložení „Create and edit files“.</li><li>Nastavení soukromí, <code>claude.ai/settings/data-privacy-controls</code>: vypněte použití chatů ke zlepšení modelů.</li><li>Obojí hotovo: klikněte na Hotovo.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Na iPadu přepínač chybí: bloky 1, 2, 3 a 5 uděláte v claude.ai v Safari.</p></div>
 </section>
 <section id="s4" class="slide bg-a" data-fragments="1">
@@ -276,181 +276,188 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="frag" data-frag="1"><p class="lede">Projekt, který vám chybí, založte teď nebo v pauze.</p></div>
 </section>
 <section id="s6" class="slide bg-a" data-fragments="2">
+<span class="kicker">Úvod a nastavení</span><h2>Projekty v nové verzi</h2>
+<ul class="body-list"><li>Claude postupně zapíná novou verzi projektů, zatím jako betu.</li><li>Projekt je v ní jedna konverzace. Práci si Claude rozdělí do vláken, která běží souběžně v cloudu.</li><li>Víc vláken naráz bere víc z limitu.</li></ul>
+<div class="frag" data-frag="1"><p class="lede">Poznáte ji při zakládání: v okně New project je přepínač Project coordinator.</p></div>
+<div class="frag" data-frag="1"><p class="lede"><span class="accent">Dnes pracujeme v klasických projektech. Přepínač Project coordinator vypněte.</span></p></div>
+<div class="frag" data-frag="2"><p class="lede">Nejde to: projekt je jen v nové verzi? Pracujte v běžném chatu mimo projekt, cvičení funguje stejně.</p></div>
+</section>
+<section id="s7" class="slide bg-a" data-fragments="2">
 <span class="kicker">Úvod a nastavení</span><h2>Připomenutí ze Zoomu</h2>
 <ul class="body-list"><li>Na každý blok nový chat ve správném projektu, šetří to i limit.</li></ul>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Text, který do Claude vložíte, už je u poskytovatele a skill ani instrukce to nevrátí. Údaje klienta proto anonymizujte ještě před vložením.</span></p></div>
 <div class="frag" data-frag="2"><ul class="body-list"><li>Výstup je podklad a za to, co z něj dáte klientovi, odpovídáte vy.</li></ul></div>
 </section>
-<section id="s7" class="slide bg-a" data-fragments="1">
+<section id="s8" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 1, Odhad nemovitosti</span><h2>Podklady pro odhad ceny bytu</h2>
 <div class="cards c3"><div class="card"><h3>Export ocenění</h3></div><div class="card"><h3>Cenová mapa</h3></div><div class="card"><h3>Inzeráty podobných bytů</h3></div></div>
 <div class="frag" data-frag="1"><p class="lede">Dneska ten postup uděláte sami se skillem, ve kterém je popsaný.</p></div>
 </section>
-<section id="s8" class="slide bg-a" data-fragments="1">
+<section id="s9" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 1, Odhad nemovitosti</span><h2>Ukázka: skill reserse-prodejni-ceny</h2>
 <div class="cards c2"><div class="card"><h3>Inzerát</h3><p>Kolik chce prodávající.</p></div><div class="card"><h3>Cenová mapa</h3><p>Kolik kupující skutečně zaplatili. Z kupních smluv, se zpožděním 3 až 6 měsíců.</p></div></div>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Nabídkové a prodejní ceny držte v tabulce zvlášť.</span></p></div>
 </section>
-<section id="s9" class="slide bg-a" data-fragments="1">
+<section id="s10" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 1, Odhad nemovitosti</span><h2>Vaše cvičení: odhad bytu</h2>
 <ul class="body-list"><li>Nahrajte skill <code>b1_reserse-prodejni-ceny.zip</code>: Customize, Skills, „+“, Upload a skill. ZIP nerozbalujte.</li><li>Otevřete projekt Odhady a v něm nový chat.</li><li>Přiložte <code>b1_export_oceneni.pdf</code>, <code>b1_cenova_mapa.pdf</code>, <code>b1_srovnatelne_nabidky.csv</code>, <code>b1_inzerat_4.png</code> a <code>b1_inzerat_5.png</code>.</li><li>Vložte zadání z kroku 4 v <code>b1_zadani.pdf</code> nebo z taháku a odešlete.</li><li>Přečtěte si tabulku nabídek, cenu za m² a rozpětí.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Nejde nahrát skill: claude.ai v Safari, nebo soused s Macem. Nejde vůbec: text skillu z taháku vložte do instrukcí projektu Odhady.</p></div>
 </section>
-<section id="s10" class="slide bg-a" data-fragments="1">
+<section id="s11" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 1, Odhad nemovitosti</span><h2>Kontrola čísel proti zdroji</h2>
 <p class="lede">Dvě ceny za metr spočítejte sami, bez Clauda.</p>
 <ul class="body-list"><li>Plocha, cena a dny v inzerci u každé nabídky proti souboru nebo obrázku.</li><li>Plochu s lodžií nesrovnávejte s plochou bez ní.</li><li>Cena za m² u dvou nabídek: cena děleno plochou, na papír.</li><li>V tabulce jen byty ze stejné čtvrti a podobné dispozice.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Hotovo klikněte až po kontrole čísel. Když stíháte, doplňte dva argumenty o lokalitě a u každého zdroj.</p></div>
 </section>
-<section id="s11" class="slide bg-a" data-fragments="2" data-blok="b1">
+<section id="s12" class="slide bg-a" data-fragments="2" data-blok="b1">
 <span class="kicker">Blok 1, Odhad nemovitosti</span><h2>Reflexe: odhad bytu</h2>
 <div class="cards c3"><div class="card"><h3>Co AI umí dobře</h3><ul><li>přečte PDF, tabulku i obrázek inzerátu najednou</li><li>spočítá cenu za m², průměr a medián</li><li>upozorní na nabídku, která vybočuje</li><li>zdůvodnění rozpětí napíše tak, že mu klient rozumí</li></ul></div><div data-frag="1" class="frag card red"><h3>Kde AI chybuje</h3><ul><li>z obrázku přečte špatně plochu nebo cenu</li><li>nabídkovou cenu bere jako prodejní</li><li>srovná plochu s lodžií a bez ní</li><li>za srovnatelný vezme byt jiné dispozice nebo čtvrti</li></ul></div><div data-frag="2" class="frag card"><h3>Co musíš ověřit</h3><ul><li>plochu, cenu a dny v inzerci proti zdroji</li><li>cenu za m² aspoň u dvou nabídek ručně</li><li>rozpětí proti vlastní znalosti trhu</li><li>že výstup nevypadá jako znalecký posudek</li></ul></div></div>
 </section>
-<section id="s12" class="slide bg-a title-slide" data-fragments="0">
+<section id="s13" class="slide bg-a title-slide" data-fragments="0">
 <span class="kicker">Přestávka</span><h1>Pauza 10 minut</h1>
 <p class="lede">Po pauze: rozvaha investičního bytu.</p>
 </section>
-<section id="s13" class="slide bg-a" data-fragments="1">
+<section id="s14" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 2, Rozvaha investiční nemovitosti</span><h2>Rozvaha investičního bytu</h2>
 <p class="lede">Modelový byt 2+kk, Plzeň-Doubravka, cena 4 000 000 Kč.</p>
 <div class="cards c2"><div class="card"><h3>Onepager</h3><p>Na schůzce s ním klientovi ukážete „a co když“.</p></div><div class="card"><h3>PDF</h3><p>Klientovi zůstane.</p></div></div>
 <div class="frag" data-frag="1"><p class="lede">Hodnotu bytu ukazujte vždycky nominálně i v dnešních cenách vedle sebe.</p></div>
 </section>
-<section id="s14" class="slide bg-a" data-fragments="1">
+<section id="s15" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 2, Rozvaha investiční nemovitosti</span><h2>Ukázka: zadání pro rozvahu</h2>
 <ul class="body-list"><li>podklad developera k projektu</li><li>parametry: cena, vlastní zdroje, úrok s fixací, splatnost, nájem, náklady, růst hodnoty, inflace</li><li>výpočet po krocích</li><li>„responzivní“ pro onepager, „A4 na výšku“ pro PDF</li><li>výsledek nominálně i v dnešních cenách</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Vlastní zdroje 30 %: je to třetí nemovitost klienta, tedy investiční hypotéka. ČNB u ní od 1. 4. 2026 doporučuje LTV nejvýš 70 %.</p></div>
 </section>
-<section id="s15" class="slide bg-a" data-fragments="1">
+<section id="s16" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 2, Rozvaha investiční nemovitosti</span><h2>Vaše cvičení: rozvaha</h2>
 <ul class="body-list"><li>Otevřete projekt Investice a v něm nový chat.</li><li>Přiložte <code>b2_projekt_rezidence.pdf</code>, <code>b2_sablona_onepager.html</code> a <code>b2_sablona_a4_pro_klienta.html</code>.</li><li>Zkopírujte celý text z <code>b2_parametry.txt</code> do zprávy a odešlete.</li><li>Pak onepager: responzivní, posuvníky vlastních zdrojů, růstu hodnoty a inflace. Stáhněte ho a otevřete v Safari.</li><li>Pak PDF na A4 na výšku se stejnými čísly jako onepager.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Posuvníky v náhledu nefungují: stáhněte HTML a otevřete ho v Safari. PDF nevznikne: tisk ze Safari do PDF.</p></div>
 </section>
-<section id="s16" class="slide bg-a" data-fragments="1">
+<section id="s17" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 2, Rozvaha investiční nemovitosti</span><h2>Kontrola splátky a cash flow</h2>
 <p class="lede">První rok cash flow spočítejte na papír.</p>
 <ul class="body-list"><li>Měsíční splátka má vyjít 15 031 Kč.</li><li>První rok: nájem minus výpadek, minus náklady, minus splátky. Má vyjít −33 072 Kč.</li><li>Onepager při výchozích hodnotách ukazuje stejná čísla jako PDF.</li><li>Ve výstupu je věta, že jde o modelaci a výnos není zaručený.</li></ul>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Chyba v prvním roce se přenese do všech dalších let.</span></p></div>
 </section>
-<section id="s17" class="slide bg-a" data-fragments="2" data-blok="b2">
+<section id="s18" class="slide bg-a" data-fragments="2" data-blok="b2">
 <span class="kicker">Blok 2, Rozvaha investiční nemovitosti</span><h2>Reflexe: rozvaha investičního bytu</h2>
 <div class="cards c3"><div class="card"><h3>Co AI umí dobře</h3><ul><li>anuitní splátka a cash flow po letech</li><li>hodnota po 10, 15, 20 a 30 letech nominálně i v dnešních cenách</li><li>onepager, který se přizpůsobí mobilu</li></ul></div><div data-frag="1" class="frag card red"><h3>Kde AI chybuje</h3><ul><li>splete roční a měsíční úrok</li><li>jedna sazba na 30 let, i po skončení fixace</li><li>zamění nominální hodnotu a hodnotu v dnešních cenách</li><li>vynechá náklady, které v zadání nejsou</li><li>onepager ukáže jiná čísla než PDF</li></ul></div><div data-frag="2" class="frag card"><h3>Co musíš ověřit</h3><ul><li>splátku proti kalkulačce nebo zadání</li><li>jeden rok cash flow ručně</li><li>LTV a DTI proti aktuálnímu doporučení ČNB a podmínkám banky</li><li>předpoklady výpočtu a větu, že výnos není zaručený</li></ul></div></div>
 </section>
-<section id="s18" class="slide bg-a" data-fragments="1">
+<section id="s19" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Anonymizace před vložením</h2>
 <p class="lede"><span class="accent">Text, který do Claude vložíte, už je u poskytovatele a skill ani instrukce to nevrátí. Údaje klienta proto anonymizujte ještě před vložením.</span></p>
 <div class="frag" data-frag="1"><p class="lede">Ve cvičné smlouvě vám soused zkontroluje čtyři údaje:</p></div>
 <div class="frag" data-frag="1"><ul class="body-list"><li>jméno</li><li>rodné číslo</li><li>adresu</li><li>číslo smlouvy</li></ul></div>
 </section>
-<section id="s19" class="slide bg-a" data-fragments="1">
+<section id="s20" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Vaše cvičení: anonymizace</h2>
 <ul class="body-list"><li>Otevřete <code>b3_smlouva_stavajici.pdf</code> a celý text zkopírujte do Poznámek. Do Claude zatím ne.</li><li>Když se text nezkopíruje, vezměte <code>b3_smlouva_stavajici.txt</code>.</li><li>V Poznámkách nahraďte jméno za [klient], rodné číslo za [rodné číslo], adresu za [adresa] a číslo smlouvy za [číslo smlouvy]. Všude, kde jsou.</li><li>Text ukažte sousedovi. Až ho projde, klikněte na Hotovo.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Ve cvičné smlouvě jsou čtyři údaje. U skutečné smlouvy hledejte i datum narození, telefon, e-mail, číslo účtu, obmyšlené osoby a zdravotní údaje.</p></div>
 <div class="frag" data-frag="1"><p class="lede">Navrhovaná nabídka je bez osobních údajů klienta. Tu neanonymizujete.</p></div>
 </section>
-<section id="s20" class="slide bg-a" data-fragments="2">
+<section id="s21" class="slide bg-a" data-fragments="2">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Smlouva a pojistné podmínky</h2>
 <div class="cards c2"><div class="card"><h3>Smlouva</h3><p>Rizika, částky a pojistné.</p></div><div class="card blue"><h3>Pojistné podmínky</h3><p>Výluky, čekací doby a limity plnění.</p></div></div>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Bez výslovného zadání Claude píše jen argumenty pro novou smlouvu.</span></p></div>
 <div class="frag" data-frag="2"><p class="lede">Nevýhody ukončení stávající smlouvy: čekací doby běží znovu, nové zdravotní posouzení, vyšší vstupní věk.</p></div>
 </section>
-<section id="s21" class="slide bg-a" data-fragments="1">
+<section id="s22" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Vaše cvičení: srovnání smluv</h2>
 <ul class="body-list"><li>Otevřete projekt Pojištění a v něm nový chat.</li><li>Přiložte <code>b3_nabidka_navrhovana.pdf</code> a <code>b3_podminky_vytah.pdf</code>. Stávající smlouvu jako soubor nepřikládejte.</li><li>Vložte zadání z kroku 7 v <code>b3_zadani.pdf</code>, pod něj anonymizovaný text z Poznámek a odešlete.</li><li>Tabulku projděte řádek po řádku proti smlouvě, nabídce a podmínkám.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Disclaimery v zadání jsou vzorové. Závazné znění dává compliance BC.</p></div>
 </section>
-<section id="s22" class="slide bg-a" data-fragments="1">
+<section id="s23" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Vysvětlení článku podmínek pro klienta</h2>
 <p class="lede">Ve stejném chatu: zadání z kroku 9 v <code>b3_zadani.pdf</code>. Claude vysvětlí jeden článek podmínek lidskou řečí.</p>
 <div class="frag" data-frag="1"><p class="lede">Vysvětlení porovnejte s článkem větu po větě:</p></div>
 <div class="frag" data-frag="1"><ul class="body-list"><li>čekací doba</li><li>od kterého dne se platí</li><li>nejdelší doba plnění</li><li>výluka</li><li>kdy smí pojišťovna plnění snížit</li></ul></div>
 </section>
-<section id="s23" class="slide bg-a" data-fragments="2" data-blok="b3">
+<section id="s24" class="slide bg-a" data-fragments="2" data-blok="b3">
 <span class="kicker">Blok 3, Porovnání pojištění</span><h2>Reflexe: porovnání pojištění</h2>
 <div class="cards c3"><div class="card"><h3>Co AI umí dobře</h3><ul><li>tabulka rizik, částek, výluk a pojistného vedle sebe</li><li>rozdíly ve výlukách a čekacích dobách</li><li>článek podmínek přepíše do běžné češtiny</li></ul></div><div data-frag="1" class="frag card red"><h3>Kde AI chybuje</h3><ul><li>bez podmínek si výluky domyslí</li><li>splete pojistnou částku a limit plnění</li><li>argumenty napíše jednostranně pro novou smlouvu</li><li>bez výslovného zadání vynechá disclaimer</li><li>při zjednodušení změní význam podmínky</li></ul></div><div data-frag="2" class="frag card"><h3>Co musíš ověřit</h3><ul><li>že z textu před vložením zmizely osobní údaje</li><li>každý řádek tabulky proti smlouvě i podmínkám</li><li>nevýhody navrhovaného řešení a nevýhody ukončení stávající smlouvy</li><li>disclaimery, závazný výklad dává compliance BC</li><li>že vysvětlení říká totéž co smlouva</li></ul></div></div>
 </section>
-<section id="s24" class="slide bg-a title-slide" data-fragments="0">
+<section id="s25" class="slide bg-a title-slide" data-fragments="0">
 <span class="kicker">Přestávka</span><h1>Pauza 15 minut</h1>
 <p class="lede">Po pauze: zápis z jednání.</p>
 </section>
-<section id="s25" class="slide bg-a" data-fragments="1">
+<section id="s26" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Zápis po jednání</h2>
 <p class="lede">Z diktátu nebo poznámek: zápis, úkoly s termíny a návrh dalšího termínu.</p>
 <div class="frag" data-frag="1"><ul class="body-list"><li>Diktujete bez jmen a rodných čísel.</li><li>Zápis je pro vás. Schůzku s klientem nahrávejte jen s jeho souhlasem.</li></ul></div>
 </section>
-<section id="s26" class="slide bg-a" data-fragments="1">
+<section id="s27" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Ukázka: z poznámek zápis</h2>
 <ul class="body-list"><li>témata</li><li>dohody</li><li>úkoly s vlastníkem a termínem jako datem</li><li>3 až 4 termíny další schůzky s rezervou 30 minut před i po</li></ul>
 <div class="frag" data-frag="1"><p class="lede">„Příští úterý“ a „za čtrnáct dní“ Claude převede na datum, občas na špatné.</p></div>
 </section>
-<section id="s27" class="slide bg-a" data-fragments="1">
+<section id="s28" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Vaše cvičení: zápis</h2>
 <ul class="body-list"><li>Otevřete projekt Zápisy a v něm nový chat.</li><li>Vložte zadání z kroku 3 v <code>b4_zadani.pdf</code>.</li><li>Pod něj poznámky: text z <code>b4_poznamky_ze_schuzky.txt</code>, nebo je nadiktujte. Mac: diktování macOS. iPad: mikrofon na klávesnici.</li><li>Pod poznámky vložte text z <code>b4_volne_terminy.txt</code> a odešlete.</li><li>Zápis zkopírujte do Poznámek. Úkoly a termíny přepište do Připomínek a Kalendáře.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Mikrofon přímo v aplikaci Claude nepoužívejte. Diktování nejde: vložte text poznámek.</p></div>
 </section>
-<section id="s28" class="slide bg-a" data-fragments="1">
+<section id="s29" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Kontrola termínů v zápisu</h2>
 <ul class="body-list"><li>Každý termín úkolu proti poznámkám a dni schůzky.</li><li>Úkol, u kterého termín nezazněl, nemá datum.</li><li>Úkol je jen to, na čem jste se dohodli.</li><li>Navržený termín je ze seznamu a i s rezervou se vejde do okna.</li><li>V zápisu nejsou jména klientů.</li></ul>
 <div class="frag" data-frag="1"><p class="lede"><span class="accent">Termíny v zápisu kontrolujte sami.</span></p></div>
 </section>
-<section id="s29" class="slide bg-a" data-fragments="2" data-blok="b4">
+<section id="s30" class="slide bg-a" data-fragments="2" data-blok="b4">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Reflexe: zápis z jednání</h2>
 <div class="cards c3"><div class="card"><h3>Co AI umí dobře</h3><ul><li>z neučesaného textu zápis s tématy, dohodami a úkoly</li><li>úkoly s vlastníkem a termínem</li><li>termíny s rezervou ze seznamu volných oken</li><li>text upraví tak, aby šel rovnou do Poznámek</li></ul></div><div data-frag="1" class="frag card red"><h3>Kde AI chybuje</h3><ul><li>diktování přepíše jména, čísla a částky špatně</li><li>doplní úkol nebo termín, který nezazněl</li><li>„v úterý“ převede na špatné datum</li><li>navrhne termín mimo seznam nebo bez rezervy</li></ul></div><div data-frag="2" class="frag card"><h3>Co musíš ověřit</h3><ul><li>termíny, částky a jména proti tomu, co zaznělo</li><li>že v diktátu ani zápisu nejsou jména klientů a rodná čísla</li><li>vlastníka každého úkolu</li><li>navržené termíny proti svému kalendáři, než je pošlete</li></ul></div></div>
 </section>
-<section id="s30" class="slide bg-a" data-fragments="1">
+<section id="s31" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 4, Zápis z jednání</span><h2>Hlasový režim v telefonu</h2>
 <p class="lede">Totéž bez psaní: s Claudem mluvíte v telefonu.</p>
 <div class="frag" data-frag="1"><p class="lede">Tohle je jen ukázka, hlasový režim se počítá do limitu Claude.</p></div>
 </section>
-<section id="s31" class="slide bg-a" data-fragments="0">
+<section id="s32" class="slide bg-a" data-fragments="0">
 <span class="kicker">Blok 5, Brand skill</span><h2>Protažení</h2>
 <p class="lede">Vstaňte, protáhněte se, vezměte si vodu.</p>
 </section>
-<section id="s32" class="slide bg-a" data-fragments="2">
+<section id="s33" class="slide bg-a" data-fragments="2">
 <span class="kicker">Blok 5, Brand skill</span><h2>Brand skill pro vaše výstupy</h2>
 <p class="lede">Odhad, rozvaha, srovnání pojistek i zápis zatím vypadají každý jinak.</p>
 <div class="frag" data-frag="1"><ul class="body-list"><li>barvy a písmo</li><li>tón</li><li>patička</li><li>povinný disclaimer</li></ul></div>
 <div class="frag" data-frag="1"><p class="lede">To všechno uložíte do svého skillu.</p></div>
 <div class="frag" data-frag="2"><p class="lede"><span class="accent">Styl nastavíte jednou a Claude ho použije na každý výstup.</span></p></div>
 </section>
-<section id="s33" class="slide bg-a" data-fragments="2">
+<section id="s34" class="slide bg-a" data-fragments="2">
 <span class="kicker">Blok 5, Brand skill</span><h2>Vaše cvičení: můj styl</h2>
 <p class="lede">Vyplňte <code>b5_muj_styl.txt</code>. Když ho máte vyplněný z domova, rovnou vytvořte skill.</p>
 <div class="cards c1"><div data-frag="1" class="frag card"><h3>Create skill</h3><p>Customize, Skills, „+“, Create skill. Vložte vyplněný list. Jméno skillu <code>muj-styl</code>.</p></div></div>
 <div class="frag" data-frag="2"><p class="lede">Skill je v seznamu skillů: klikněte na Hotovo. Když vám tlačítko chybí, klikněte na Potřebuju pomoc, záloha je v <code>b5_zadani.pdf</code>.</p></div>
 </section>
-<section id="s34" class="slide bg-a" data-fragments="2">
+<section id="s35" class="slide bg-a" data-fragments="2">
 <span class="kicker">Blok 5, Brand skill</span><h2>Použijte svůj styl</h2>
 <ul class="body-list"><li>Otevřete chat s výstupem z bloku 1, 2 nebo 3. Když ho nemáte, otevřete nový chat a přiložte <code>b5_vstup_b1_odhad.pdf</code>, <code>b5_vstup_b2_investice.pdf</code> nebo <code>b5_vstup_b3_pojisteni.pdf</code>.</li><li>Napište: <em>Použij můj styl a udělej z tohoto výstupu PDF na A4 na výšku pro klienta.</em></li><li>Zkontrolujte patičku a disclaimer.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Skill se nepoužil: napište „použij můj styl“ nebo název <code>muj-styl</code>.</p></div>
 <div class="frag" data-frag="2"><p class="lede">Když stíháte: stejný výstup jako responzivní onepager, nebo v bloku 1 oba skilly v jednom zadání.</p></div>
 </section>
-<section id="s35" class="slide bg-a" data-fragments="1">
+<section id="s36" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 5, Brand skill</span><h2>Follow-up mail vaším tónem</h2>
 <ul class="body-list"><li>Otevřete chat se zápisem z bloku 4.</li><li>Vložte zadání z kroku 7 v <code>b5_zadani.pdf</code>.</li><li>Mail si přečtěte a zkopírujte. Claude ho neodesílá, posíláte ho vy.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">V mailu je jen to, co je v zápisu.</p></div>
 </section>
-<section id="s36" class="slide bg-a" data-fragments="1">
+<section id="s37" class="slide bg-a" data-fragments="1">
 <span class="kicker">Blok 5, Brand skill</span><h2>Nová verze skillu</h2>
 <p class="lede">Změňte jednu věc, kterou na výstupu uvidíte. Třeba hlavní barvu.</p>
 <ul class="body-list"><li>Upravte skill v seznamu skillů.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">V novém chatu nechte skill použít znovu a podívejte se, jestli je změna vidět. Když se použila stará verze, otevřete nový chat. Když to nepomůže, skill smažte a vytvořte znovu tlačítkem Create skill.</p></div>
 </section>
-<section id="s37" class="slide bg-a" data-fragments="2" data-blok="b5">
+<section id="s38" class="slide bg-a" data-fragments="2" data-blok="b5">
 <span class="kicker">Blok 5, Brand skill</span><h2>Reflexe: brand skill</h2>
 <div class="cards c3"><div class="card"><h3>Co AI umí dobře</h3><ul><li>z pracovního listu vyrobí skill</li><li>stejný vzhled na PDF, onepageru i v mailu</li><li>po změně pravidla skill přepíše</li></ul></div><div data-frag="1" class="frag card red"><h3>Kde AI chybuje</h3><ul><li>skill se nevyvolá, zadání neodpovídá jeho popisu</li><li>u delšího výstupu vynechá patičku nebo disclaimer</li><li>barvu převede na jiný odstín</li><li>po nahrání nové verze použije starou</li><li>tón mailu přežene</li></ul></div><div data-frag="2" class="frag card"><h3>Co musíš ověřit</h3><ul><li>patičku a disclaimer přesně podle listu</li><li>že se použila aktuální verze skillu</li><li>čitelnost PDF vytištěného i na mobilu</li><li>že je v mailu jen to, co na schůzce zaznělo</li><li>logo a vizuál BC jen podle pravidel BC</li></ul></div></div>
 </section>
-<section id="s38" class="slide bg-a" data-fragments="1">
+<section id="s39" class="slide bg-a" data-fragments="1">
 <span class="kicker">Závěr</span><h2>Co si odnášíte</h2>
 <ul class="body-list"><li>Tahák: zadání, šablony tabulek, co ověřit, co do AI nedávat.</li><li>Soubory z balíčku a výstupy v projektech.</li><li>Skill pošlete kolegovi jako ZIP. Sdílení odkazem pro celý tým jde jen na tarifu Team a Enterprise.</li></ul>
 <div class="frag" data-frag="1"><p class="lede">Odhad, se kterým kolegové chodili za Tomášem, si od zítřka uděláte sami.</p></div>
 </section>
-<section id="s39" class="slide bg-a" data-fragments="1">
+<section id="s40" class="slide bg-a" data-fragments="1">
 <span class="kicker">Závěr</span><h2>Kolečko na závěr</h2>
 <p class="lede"><span class="accent">Co z dneška použijete zítra?</span></p>
 <div class="frag" data-frag="1"><p class="lede">Zpětná vazba: dole na stránce Hotovo, nebo pomoc napište, co bylo nejlepší a co byste změnili.</p></div>
 </section>
-<section id="s40" class="slide bg-a title-slide" data-fragments="1">
+<section id="s41" class="slide bg-a title-slide" data-fragments="1">
 <span class="kicker">Konec workshopu</span><h1>Claude dostává vždy <em>podklady</em></h1>
 <p class="lede">Claude bez podkladů odhaduje a za doporučení klientovi odpovídáte vy.</p>
 <div class="frag" data-frag="1"><p class="lede">Jak Claudovi dát podklady a jak výstup zkontrolovat, už umíte. Díky.</p></div>
