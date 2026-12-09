@@ -86,11 +86,11 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--linka);font-s
 <li><a href="#nedavat">Co do AI nedávat</a></li>
 <li><a href="#nastaveni">Nastavení účtu</a></li>
 <li><a href="#zadani">Dobré zadání</a></li>
+<li><a href="#b5">Můj styl: brand skill</a></li>
 <li><a href="#b1">Odhad nemovitosti</a></li>
 <li><a href="#b2">Rozvaha investiční nemovitosti</a></li>
 <li><a href="#b3">Porovnání pojištění</a></li>
 <li><a href="#b4">Zápis z jednání</a></li>
-<li><a href="#b5">Brand skill</a></li>
 <li><a href="#skilly">Skilly a projekty</a></li>
 <li><a href="#chyby">Kde AI chybuje nejčastěji</a></li>
 <li><a href="#slovnicek">Slovníček</a></li>
@@ -149,6 +149,136 @@ Postup:
 Výstup: [tabulka, PDF na A4 na výšku, nebo responzivní HTML onepager].
 Nesmíš: [co Claude dělat nesmí, třeba vymýšlet čísla, která v podkladech nejsou].</pre>
 </div>
+</section>
+
+<section data-blok="b5" id="b5">
+<h2>Můj styl: brand skill</h2>
+<p class="meta">Na workshopu hned po úvodu. Výsledek je vlastní skill <code>muj-styl</code> s barvami, písmem, tónem, patičkou a disclaimerem. V blocích 1 až 4 ho pak použiješ na výstupy pro klienta a na follow-up mail. Každý si dělá vlastní styl. Jestli smíš v klientském výstupu použít logo nebo vizuál BC, určují pravidla BC.</p>
+<h3>Postup</h3>
+<ol>
+<li>Vezmi pracovní list „můj styl“, který sis připravil doma, nebo vyplň list níže či soubor <code>b5_muj_styl.txt</code> z balíčku. Piš jen svoje pracovní údaje, žádné údaje klientů. Jak může vyplněný list vypadat, ukazuje <code>b5_vzor_vyplneni.txt</code>. Ten do Claude nevkládej a údaje fiktivní poradkyně z něj nepřepisuj.</li>
+<li>Skill vytvoř tlačítkem Customize › Skills › „+“ › „Create skill“: vlož vyplněný list a skill pojmenuj <code>muj-styl</code>. Když tlačítko chybí, nech Claude vyrobit ZIP prvním promptem níže (záloha) a nahraj ho přes Customize › Skills › „+“ › „Upload a skill“. Když nejde ani to, vlož vyplněný list do instrukcí projektů Odhady, Investice, Pojištění a Zápisy. Vzhled pak Claude bere z instrukcí projektu.</li>
+<li>Zkontroluj, že je skill v seznamu skillů.</li>
+<li>Vyzkoušej ho: otevři nový chat, přilož jeden z hotových výstupů <code>b5_vstup_b1_odhad.pdf</code>, <code>b5_vstup_b2_investice.pdf</code> nebo <code>b5_vstup_b3_pojisteni.pdf</code> a použij prompt PDF ve tvém stylu.</li>
+<li>V dalších blocích napiš do zadání „Použij můj styl“, kdykoli děláš výstup pro klienta.</li>
+<li>Když chceš změnit pravidlo, uprav skill a v novém chatu ověř, že se změna projevila. Když se použije stará verze, starou smaž a novou nahraj znovu.</li>
+</ol>
+<h3>Šablona: pracovní list „můj styl“</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Pracovní list</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-list">Kopírovat</button></div>
+<pre id="p-b5-list">1. Jméno a role do patičky:
+2. Kontakt do patičky (pracovní e-mail, telefon):
+3. Hlavní barva (název nebo kód, třeba tmavě modrá #1F4E79):
+4. Doplňková barva:
+5. Písmo nadpisů:
+6. Písmo textu:
+7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů):
+8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání):
+9. Rozloučení v mailu:
+10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové):
+11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji):
+12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem):</pre>
+</div>
+<h3>Prompty</h3>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Skill jako ZIP z pracovního listu (záloha, když tlačítko chybí)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-1">Kopírovat</button></div>
+<pre id="p-b5-1">Z pracovního listu níže vyrob skill jako ZIP ke stažení.
+V kořeni ZIPu je složka muj-styl a v ní soubor SKILL.md.
+SKILL.md začíná hlavičkou:
+---
+name: muj-styl
+description: Můj styl pro výstupy pro klienty, tedy barvy, písmo, tón, patička a disclaimer. Použij ho na každé PDF, onepager a mail pro klienta.
+---
+Pod hlavičku napiš pravidla z listu: barvy s kódem, písma, tón, oslovení a rozloučení, patičku a disclaimer doslova, co nechci, kde je patička a disclaimer.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">PDF ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-2">Kopírovat</button></div>
+<pre id="p-b5-2">Použij můj styl a udělej z tohoto výstupu PDF na A4 na výšku pro klienta.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Onepager ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-3">Kopírovat</button></div>
+<pre id="p-b5-3">Stejný výstup udělej jako responzivní HTML onepager v mém stylu.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Dva skilly najednou (blok 1)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-4">Kopírovat</button></div>
+<pre id="p-b5-4">Použij skill reserse-prodejni-ceny a můj styl.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Follow-up mail po schůzce (blok 4)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-5">Kopírovat</button></div>
+<pre id="p-b5-5">Použij můj styl. Napiš klientovi follow-up mail po schůzce podle zápisu výše.
+Jen to, co na schůzce zaznělo: co pošlu a do kdy, co potřebuji od klienta a do kdy, návrh termínů další schůzky.
+Mail neodesílej, zkopíruji si ho.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Nová verze skillu (záloha přes ZIP)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-6">Kopírovat</button></div>
+<pre id="p-b5-6">Uprav skill muj-styl takto: … a dej mi nový ZIP</pre>
+</div>
+<p>Mail Claude neodesílá. Přečti si ho, zkopíruj a pošli sám.</p>
+<h3>Obsah na sítě, pro rychlejší</h3>
+<p>Založ projekt „Sítě“ a do jeho souborů nahraj <code>b5_publikovane_prispevky.txt</code>. Vyhledávání na webu musí být v Claude zapnuté. Na workshopu Claude k Instagramu ani Facebooku nepřipojuješ, příspěvek i odpověď na komentář vkládáš sám. Jestli smí příspěvek použít logo nebo vizuál BC a jaká pravidla platí pro marketing poradce, určují pravidla BC.</p>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Novinky z trhu a náměty</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-7">Kopírovat</button></div>
+<pre id="p-b5-7">Použij můj styl. Najdi na webu zprávy z realitního trhu v Česku za posledních 7 dní: ceny bytů a domů, hypotéky a sazby, nájmy, pravidla ČNB.
+U každé zprávy napiš datum vydání, zdroj a odkaz. Zprávu starší než 7 dní nebo bez data nepoužij.
+Z těchto zpráv navrhni 3 až 5 námětů na příspěvek na Instagram a Facebook pro klienty finančního poradce. U každého námětu napiš, ze které zprávy vychází.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Náměty bez opakování</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-8">Kopírovat</button></div>
+<pre id="p-b5-8">Porovnej náměty se souborem b5_publikovane_prispevky.txt v projektu.
+Námět, který opakuje téma příspěvku ze seznamu, vyřaď a napiš, se kterým příspěvkem se kryje.
+Když námět přináší ke staršímu tématu novou informaci, nech ho a napiš, co je nového.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Příspěvek z námětu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-9">Kopírovat</button></div>
+<pre id="p-b5-9">Z námětu číslo [číslo] napiš příspěvek na Instagram v mém stylu, nejvýš 120 slov.
+Čísla jen o trhu (třeba průměrná cena bytu za m²) ze zprávy, ze které námět vychází, a se zdrojem. Úrokové sazby, RPSN, splátky ani výnosy do příspěvku nedávej, jen odkaz na zdroj. Žádný slib výnosu ani doporučení konkrétního produktu.
+Na konec dej disclaimer podle mého stylu. Příspěvek nikam neposílej, zkopíruji si ho.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Odpověď na komentář</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-10">Kopírovat</button></div>
+<pre id="p-b5-10">Použij můj styl. Navrhni krátkou veřejnou odpověď na tento komentář pod příspěvkem.
+Bez rady k investici a bez čísel. Nabídni, že to probereme osobně nebo ve zprávě.
+Odpověď nikam neposílej, zkopíruji si ji.
+Komentář: „Dobrý den, plánujeme koupit druhý byt na pronájem. Vyplatí se to ještě, nebo je lepší dát peníze do fondů? A kolik si na to musíme našetřit?“</pre>
+</div>
+<p>U skutečného komentáře před vložením smaž jméno autora i jména, která v textu zmiňuje. Odpověď si přečti, uprav a vlož sám.</p>
+<p>Na Macu si kroky s novinkami a opakováním můžeš nechat pouštět každý týden jako naplánovanou úlohu v Coworku. Do zadání úlohy vlož oba prompty a pod ně celý text svého seznamu příspěvků, ve druhém promptu místo souboru napiš „se seznamem níže“. Když to nejde, ulož si oba prompty do souborů projektu „Sítě“ a každé pondělí je tam pusť ručně v novém chatu.</p>
+<h3>Obsah na sítě doma</h3>
+<p>Statistiky ber z exportu CSV, který si stáhneš sám. K Metě ani k Instagramu se Claude na workshopu nepřipojuje. Na zkoušku je v balíčku smyšlený export <code>b5_statistiky_site.csv</code>.</p>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Statistiky příspěvků a kampaní z CSV</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-11">Kopírovat</button></div>
+<pre id="p-b5-11">V příloze je export statistik mých příspěvků a kampaní na Instagramu a Facebooku (CSV).
+1. Ke každému příspěvku spočítej podíl reakcí, komentářů, sdílení a uložení k dosahu.
+2. Napiš 3 nejlepší a 3 nejslabší příspěvky podle tohoto podílu a co mají společného.
+3. U kampaní spočítej cenu za kliknutí na odkaz a porovnej je.
+Dosah mezi příspěvky nesčítej. Příspěvky a placené kampaně hodnoť zvlášť. Ke každému číslu napiš, ze kterých sloupců vychází.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Porovnání dvou období vlastního profilu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-12">Kopírovat</button></div>
+<pre id="p-b5-12">V příloze jsou screenshoty příspěvků z mého profilu na Instagramu ze dvou období: z minulého čtvrtletí a z posledních 4 týdnů. Jména a fotky komentujících jsem zakryl. Cizí profily nejmenuj.
+Porovnej témata, formát (fotka, video, text), délku textu, tón a počty reakcí, které jsou na screenshotech vidět.
+Napiš 3 věci, které můžu u sebe zkusit. Čísla ber jen z obrázků, co na nich není, napiš jako nezjištěné.</pre>
+</div>
+<div class="prompt">
+<div class="prompt-hlava"><span class="nazev">Obsahový kalendář na 4 týdny</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-13">Kopírovat</button></div>
+<pre id="p-b5-13">Použij můj styl. Podle souboru b5_publikovane_prispevky.txt v projektu navrhni obsahový kalendář na 4 týdny, dva příspěvky týdně, střídavě Instagram a Facebook.
+Témata se nesmí opakovat s publikovanými příspěvky ani mezi sebou. Ke každému napiš datum, síť, téma a jednu hlavní větu ve stejné struktuře jako seznam.
+Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
+</div>
+<p>Claude má i oficiální konektor na Canvu. Na workshopu ho nepřipojujeme. Pro každé připojení, které si nastavíš později, platí pravidla ze Zoomu: heslo AI nikdy nedáváš a přístup omezíš, třeba jen na čtení nebo jen na koncepty.</p>
+<h3>Co AI umí dobře</h3>
+<p>Z pracovního listu „můj styl“ vyrobí skill s barvami, písmem, tónem, patičkou a disclaimerem. Použije ho na PDF, HTML onepager i text mailu a drží stejný vzhled. Po změně pravidla skill přepíše.</p>
+<h3>Kde AI chybuje</h3>
+<p>Skill se nevyvolá, protože zadání neodpovídá jeho popisu. Pomůže napsat „použij můj styl“ nebo název skillu. U delšího výstupu vynechá patičku nebo disclaimer. Barvy převede na jiný odstín. Po nahrání nové verze použije starou. Tón mailu přežene do příliš formálního nebo příliš familiárního. U obsahu na sítě vezme starou zprávu a datum domyslí, námět označí za nový, i když stejné téma v seznamu je, a v odpovědi na komentář poradí, co koupit.</p>
+<h3>Co musíš ověřit</h3>
+<ul class="kontrola">
+<li>Že výstup má patičku a disclaimer přesně podle tvého listu, na každé straně, kde mají být.</li>
+<li>Že barvy a písmo odpovídají listu.</li>
+<li>Že se použila aktuální verze skillu.</li>
+<li>Čitelnost a kontrast PDF vytištěného i na mobilu.</li>
+<li>Že follow-up mail neobsahuje nic, co na schůzce nezaznělo.</li>
+<li>U obsahu na sítě datum a zdroj každé zprávy, ze které děláš námět, že se náměty neopakují se seznamem, disclaimer v příspěvku, komentář bez jména a že příspěvek i odpověď vkládáš sám. Reklama na úvěry a investice má vlastní pravidla, proto čísla o úvěru dávej do příspěvku jen po kontrole podle pravidel BC.</li>
+</ul>
 </section>
 
 <section data-blok="b1" id="b1">
@@ -268,11 +398,11 @@ Nesmíš: vymýšlet parametry, které tu nejsou, a slibovat výnos. Daň z př�
 </div>
 <div class="prompt">
 <div class="prompt-hlava"><span class="nazev">Onepager s posuvníky</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-2">Kopírovat</button></div>
-<pre id="p-b2-2">Teď z výpočtu udělej responzivní HTML onepager podle přiložené šablony. Posuvníky: vlastní zdroje, růst hodnoty bytu, inflace. Výchozí hodnoty posuvníků jsou parametry výše.</pre>
+<pre id="p-b2-2">Použij můj styl. Teď z výpočtu udělej responzivní HTML onepager podle přiložené šablony. Posuvníky: vlastní zdroje, růst hodnoty bytu, inflace. Výchozí hodnoty posuvníků jsou parametry výše.</pre>
 </div>
 <div class="prompt">
 <div class="prompt-hlava"><span class="nazev">PDF pro klienta</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b2-3">Kopírovat</button></div>
-<pre id="p-b2-3">Udělej z výpočtu PDF na A4 na výšku podle šablony A4 pro klienta, se stejnými čísly jako onepager při výchozích hodnotách.</pre>
+<pre id="p-b2-3">Použij můj styl. Udělej z výpočtu PDF na A4 na výšku podle šablony A4 pro klienta, se stejnými čísly jako onepager při výchozích hodnotách.</pre>
 </div>
 <p>Penzijní spoření je druhá modelace pro téhož klienta. S bytem ho nesrovnávej, byt váže 1,2 mil. Kč vlastních zdrojů a penzijní spoření ne.</p>
 <div class="prompt">
@@ -387,7 +517,7 @@ Pojistitel neposkytne plnění z pojištění pracovní neschopnosti, vznikla-li
 
 <section data-blok="b4" id="b4">
 <h2>Blok 4: Zápis z jednání</h2>
-<p class="meta">Projekt v Claude: Zápisy. Výsledek je zápis do Poznámek, úkoly s vlastníkem a termínem a 3 až 4 návrhy termínu další schůzky. Zápis je pro tvoji potřebu.</p>
+<p class="meta">Projekt v Claude: Zápisy. Výsledek je zápis do Poznámek, úkoly s vlastníkem a termínem a 3 až 4 návrhy termínu další schůzky. Zápis je pro tvoji potřebu. Follow-up mail klientovi ze zápisu napíšeš ve stejném chatu promptem Follow-up mail po schůzce z části <a href="#b5">Můj styl</a>.</p>
 <h3>Postup</h3>
 <ol>
 <li>V projektu Zápisy otevři nový chat a vlož prompt.</li>
@@ -459,135 +589,6 @@ pátek 4. 12. 2026, 09:00 až 12:00</pre>
 </ul>
 </section>
 
-<section data-blok="b5" id="b5">
-<h2>Blok 5: Brand skill</h2>
-<p class="meta">Výsledek je vlastní skill <code>muj-styl</code> s barvami, písmem, tónem, patičkou a disclaimerem a výstupy pro klienta v tomto vzhledu. Každý si dělá vlastní styl. Jestli smíš v klientském výstupu použít logo nebo vizuál BC, určují pravidla BC.</p>
-<h3>Postup</h3>
-<ol>
-<li>Vyplň pracovní list „můj styl“ níže, nebo soubor <code>b5_muj_styl.txt</code> z balíčku. Piš jen svoje pracovní údaje, žádné údaje klientů. Jak může vyplněný list vypadat, ukazuje <code>b5_vzor_vyplneni.txt</code>. Ten do Claude nevkládej a údaje fiktivní poradkyně z něj nepřepisuj.</li>
-<li>Skill vytvoř tlačítkem Customize › Skills › „+“ › „Create skill“: vlož vyplněný list a skill pojmenuj <code>muj-styl</code>. Když tlačítko chybí, nech Claude vyrobit ZIP prvním promptem níže (záloha) a nahraj ho přes Customize › Skills › „+“ › „Upload a skill“. Když nejde ani to, vlož vyplněný list do instrukcí projektu, ve kterém výstupy děláš. Vzhled pak Claude bere z instrukcí projektu.</li>
-<li>Zkontroluj, že je skill v seznamu skillů.</li>
-<li>Otevři chat s výstupem, který chceš upravit, a použij některý z promptů níže.</li>
-<li>Když chceš změnit pravidlo, uprav skill a v novém chatu ověř, že se změna projevila. Když se použije stará verze, starou smaž a novou nahraj znovu.</li>
-</ol>
-<h3>Šablona: pracovní list „můj styl“</h3>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Pracovní list</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-list">Kopírovat</button></div>
-<pre id="p-b5-list">1. Jméno a role do patičky:
-2. Kontakt do patičky (pracovní e-mail, telefon):
-3. Hlavní barva (název nebo kód, třeba tmavě modrá #1F4E79):
-4. Doplňková barva:
-5. Písmo nadpisů:
-6. Písmo textu:
-7. Tón ve třech slovech (třeba věcný, vstřícný, bez superlativů):
-8. Oslovení klienta (vykání nebo tykání, první věta mailu; jméno klienta sem nepiš, doplníš ho v zadání):
-9. Rozloučení v mailu:
-10. Povinný disclaimer (vlož znění od compliance BC; do té doby vzorové):
-11. Co ve výstupech nechci (třeba vykřičníky, anglická slova, emoji):
-12. Kde má být patička a disclaimer (třeba na konci každé strany PDF a pod každým mailem):</pre>
-</div>
-<h3>Prompty</h3>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Skill jako ZIP z pracovního listu (záloha, když tlačítko chybí)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-1">Kopírovat</button></div>
-<pre id="p-b5-1">Z pracovního listu níže vyrob skill jako ZIP ke stažení.
-V kořeni ZIPu je složka muj-styl a v ní soubor SKILL.md.
-SKILL.md začíná hlavičkou:
----
-name: muj-styl
-description: Můj styl pro výstupy pro klienty, tedy barvy, písmo, tón, patička a disclaimer. Použij ho na každé PDF, onepager a mail pro klienta.
----
-Pod hlavičku napiš pravidla z listu: barvy s kódem, písma, tón, oslovení a rozloučení, patičku a disclaimer doslova, co nechci, kde je patička a disclaimer.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">PDF ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-2">Kopírovat</button></div>
-<pre id="p-b5-2">Použij můj styl a udělej z tohoto výstupu PDF na A4 na výšku pro klienta.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Onepager ve tvém stylu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-3">Kopírovat</button></div>
-<pre id="p-b5-3">Stejný výstup udělej jako responzivní HTML onepager v mém stylu.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Dva skilly najednou</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-4">Kopírovat</button></div>
-<pre id="p-b5-4">Použij skill reserse-prodejni-ceny a můj styl.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Follow-up mail po schůzce</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-5">Kopírovat</button></div>
-<pre id="p-b5-5">Použij můj styl. Napiš klientovi follow-up mail po schůzce podle zápisu výše.
-Jen to, co na schůzce zaznělo: co pošlu a do kdy, co potřebuji od klienta a do kdy, návrh termínů další schůzky.
-Mail neodesílej, zkopíruji si ho.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Nová verze skillu (záloha přes ZIP)</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-6">Kopírovat</button></div>
-<pre id="p-b5-6">Uprav skill muj-styl takto: … a dej mi nový ZIP</pre>
-</div>
-<p>Mail Claude neodesílá. Přečti si ho, zkopíruj a pošli sám.</p>
-<h3>Obsah na sítě, pro rychlejší</h3>
-<p>Založ projekt „Sítě“ a do jeho souborů nahraj <code>b5_publikovane_prispevky.txt</code>. Vyhledávání na webu musí být v Claude zapnuté. Na workshopu Claude k Instagramu ani Facebooku nepřipojuješ, příspěvek i odpověď na komentář vkládáš sám. Jestli smí příspěvek použít logo nebo vizuál BC a jaká pravidla platí pro marketing poradce, určují pravidla BC.</p>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Novinky z trhu a náměty</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-7">Kopírovat</button></div>
-<pre id="p-b5-7">Použij můj styl. Najdi na webu zprávy z realitního trhu v Česku za posledních 7 dní: ceny bytů a domů, hypotéky a sazby, nájmy, pravidla ČNB.
-U každé zprávy napiš datum vydání, zdroj a odkaz. Zprávu starší než 7 dní nebo bez data nepoužij.
-Z těchto zpráv navrhni 3 až 5 námětů na příspěvek na Instagram a Facebook pro klienty finančního poradce. U každého námětu napiš, ze které zprávy vychází.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Náměty bez opakování</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-8">Kopírovat</button></div>
-<pre id="p-b5-8">Porovnej náměty se souborem b5_publikovane_prispevky.txt v projektu.
-Námět, který opakuje téma příspěvku ze seznamu, vyřaď a napiš, se kterým příspěvkem se kryje.
-Když námět přináší ke staršímu tématu novou informaci, nech ho a napiš, co je nového.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Příspěvek z námětu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-9">Kopírovat</button></div>
-<pre id="p-b5-9">Z námětu číslo [číslo] napiš příspěvek na Instagram v mém stylu, nejvýš 120 slov.
-Čísla jen o trhu (třeba průměrná cena bytu za m²) ze zprávy, ze které námět vychází, a se zdrojem. Úrokové sazby, RPSN, splátky ani výnosy do příspěvku nedávej, jen odkaz na zdroj. Žádný slib výnosu ani doporučení konkrétního produktu.
-Na konec dej disclaimer podle mého stylu. Příspěvek nikam neposílej, zkopíruji si ho.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Odpověď na komentář</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-10">Kopírovat</button></div>
-<pre id="p-b5-10">Použij můj styl. Navrhni krátkou veřejnou odpověď na tento komentář pod příspěvkem.
-Bez rady k investici a bez čísel. Nabídni, že to probereme osobně nebo ve zprávě.
-Odpověď nikam neposílej, zkopíruji si ji.
-Komentář: „Dobrý den, plánujeme koupit druhý byt na pronájem. Vyplatí se to ještě, nebo je lepší dát peníze do fondů? A kolik si na to musíme našetřit?“</pre>
-</div>
-<p>U skutečného komentáře před vložením smaž jméno autora i jména, která v textu zmiňuje. Odpověď si přečti, uprav a vlož sám.</p>
-<p>Na Macu si kroky s novinkami a opakováním můžeš nechat pouštět každý týden jako naplánovanou úlohu v Coworku. Do zadání úlohy vlož oba prompty a pod ně celý text svého seznamu příspěvků, ve druhém promptu místo souboru napiš „se seznamem níže“. Když to nejde, ulož si oba prompty do souborů projektu „Sítě“ a každé pondělí je tam pusť ručně v novém chatu.</p>
-<h3>Obsah na sítě doma</h3>
-<p>Statistiky ber z exportu CSV, který si stáhneš sám. K Metě ani k Instagramu se Claude na workshopu nepřipojuje. Na zkoušku je v balíčku smyšlený export <code>b5_statistiky_site.csv</code>.</p>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Statistiky příspěvků a kampaní z CSV</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-11">Kopírovat</button></div>
-<pre id="p-b5-11">V příloze je export statistik mých příspěvků a kampaní na Instagramu a Facebooku (CSV).
-1. Ke každému příspěvku spočítej podíl reakcí, komentářů, sdílení a uložení k dosahu.
-2. Napiš 3 nejlepší a 3 nejslabší příspěvky podle tohoto podílu a co mají společného.
-3. U kampaní spočítej cenu za kliknutí na odkaz a porovnej je.
-Dosah mezi příspěvky nesčítej. Příspěvky a placené kampaně hodnoť zvlášť. Ke každému číslu napiš, ze kterých sloupců vychází.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Porovnání dvou období vlastního profilu</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-12">Kopírovat</button></div>
-<pre id="p-b5-12">V příloze jsou screenshoty příspěvků z mého profilu na Instagramu ze dvou období: z minulého čtvrtletí a z posledních 4 týdnů. Jména a fotky komentujících jsem zakryl. Cizí profily nejmenuj.
-Porovnej témata, formát (fotka, video, text), délku textu, tón a počty reakcí, které jsou na screenshotech vidět.
-Napiš 3 věci, které můžu u sebe zkusit. Čísla ber jen z obrázků, co na nich není, napiš jako nezjištěné.</pre>
-</div>
-<div class="prompt">
-<div class="prompt-hlava"><span class="nazev">Obsahový kalendář na 4 týdny</span><span class="stav" aria-live="polite"></span><button type="button" class="kopirovat" data-cil="p-b5-13">Kopírovat</button></div>
-<pre id="p-b5-13">Použij můj styl. Podle souboru b5_publikovane_prispevky.txt v projektu navrhni obsahový kalendář na 4 týdny, dva příspěvky týdně, střídavě Instagram a Facebook.
-Témata se nesmí opakovat s publikovanými příspěvky ani mezi sebou. Ke každému napiš datum, síť, téma a jednu hlavní větu ve stejné struktuře jako seznam.
-Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
-</div>
-<p>Claude má i oficiální konektor na Canvu. Na workshopu ho nepřipojujeme. Pro každé připojení, které si nastavíš později, platí pravidla ze Zoomu: heslo AI nikdy nedáváš a přístup omezíš, třeba jen na čtení nebo jen na koncepty.</p>
-<h3>Co AI umí dobře</h3>
-<p>Z pracovního listu „můj styl“ vyrobí skill s barvami, písmem, tónem, patičkou a disclaimerem. Použije ho na PDF, HTML onepager i text mailu a drží stejný vzhled. Po změně pravidla skill přepíše.</p>
-<h3>Kde AI chybuje</h3>
-<p>Skill se nevyvolá, protože zadání neodpovídá jeho popisu. Pomůže napsat „použij můj styl“ nebo název skillu. U delšího výstupu vynechá patičku nebo disclaimer. Barvy převede na jiný odstín. Po nahrání nové verze použije starou. Tón mailu přežene do příliš formálního nebo příliš familiárního. U obsahu na sítě vezme starou zprávu a datum domyslí, námět označí za nový, i když stejné téma v seznamu je, a v odpovědi na komentář poradí, co koupit.</p>
-<h3>Co musíš ověřit</h3>
-<ul class="kontrola">
-<li>Že výstup má patičku a disclaimer přesně podle tvého listu, na každé straně, kde mají být.</li>
-<li>Že barvy a písmo odpovídají listu.</li>
-<li>Že se použila aktuální verze skillu.</li>
-<li>Čitelnost a kontrast PDF vytištěného i na mobilu.</li>
-<li>Že follow-up mail neobsahuje nic, co na schůzce nezaznělo.</li>
-<li>U obsahu na sítě datum a zdroj každé zprávy, ze které děláš námět, že se náměty neopakují se seznamem, disclaimer v příspěvku, komentář bez jména a že příspěvek i odpověď vkládáš sám. Reklama na úvěry a investice má vlastní pravidla, proto čísla o úvěru dávej do příspěvku jen po kontrole podle pravidel BC.</li>
-</ul>
-</section>
-
 <section id="skilly">
 <h2>Skilly a projekty</h2>
 <h3>Projekt</h3>
@@ -601,7 +602,7 @@ Kalendář je jen návrh, nic neplánuj ani nepublikuj.</pre>
 <h3>Skill</h3>
 <p>Do skillu uložíš postup, který ti fungoval, a Claude ho příště použije sám. Hodí se na práci, kterou děláš opakovaně, a na vzhled všech výstupů pro klienta.</p>
 <ol>
-<li>Skill vytvoříš tlačítkem Customize › Skills › „+“ › „Create skill“, nebo si od Claude necháš vyrobit ZIP promptem z bloku 5.</li>
+<li>Skill vytvoříš tlačítkem Customize › Skills › „+“ › „Create skill“, nebo si od Claude necháš vyrobit ZIP promptem z části Můj styl.</li>
 <li>ZIP nahraješ přes Customize › Skills › „+“ › „Upload a skill“. Nerozbaluj ho. V jeho kořeni má být složka skillu se souborem <code>SKILL.md</code>.</li>
 <li>Jestli se skill použije sám, záleží na jeho popisu. Když se nepoužije, napiš do zadání „Použij skill“ a jeho název.</li>
 <li>Po úpravě nahraj novou verzi a v novém chatu ověř, že se změna projevila.</li>
